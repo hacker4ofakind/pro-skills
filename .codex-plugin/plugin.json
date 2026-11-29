@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Pro Skills",
     "shortDescription": "Brainstorming, planning, and verified execution workflows",
-    "longDescription": "Guides agent work through brainstorming, implementation planning, multi-lens plan stress-testing, plan execution, and verification before completion.",
+    "longDescription": "Guides agent work through brainstorming, implementation planning, multi-lens plan stress-testing, and verified execution.",
     "developerName": "hacker4ofakind",
     "category": "Developer Tools",
     "capabilities": [
