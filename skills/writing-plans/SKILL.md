@@ -11,6 +11,8 @@ The spec says **what** to build and **why**. The plan says **how it fits togethe
 
 Write for a skilled engineer in a fresh session. They have full access to the codebase plus the spec(s) and this plan, but none of this conversation's context. Give them the decisions they couldn't reconstruct by themselves. Leave out anything they'd do correctly without being told.
 
+If the spec came from a throwaway prototype, carry the approved behavior and design into the affected tasks. Name the production components and conventions those tasks should use, especially where they differ from the prototype.
+
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
 **Save plans to:** `.pro-skills/plans/YYYY-MM-DD-<feature-name>.md`

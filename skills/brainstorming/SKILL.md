@@ -13,7 +13,7 @@ When your human partner tells you to work directly on master/main (whichever the
 
 Help turn ideas into fully formed designs and specs through natural collaborative dialogue.
 
-Start by understanding the current project context, then ask questions one at a time to refine the idea. Once you understand what you're building, present the design and get user approval before writing any code.
+Start by understanding the current project context, then ask questions one at a time to refine the idea. Once you understand what you're building, present the design and get user approval before writing production code. Use the optional prototype step to settle open design decisions.
 
 ## Fast Path: Well-Diagnosed, Localized Bugs
 
@@ -28,7 +28,7 @@ Create a task for each of these items and complete them in order:
 1. **Explore project context** — check files, docs, recent commits
 2. **Check the bug fast path** — if this is a well-diagnosed, localized bug (see above), skip the rest of this checklist and just fix it
 3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
-4. **Propose approaches, only if genuinely needed** — if there are meaningfully different paths with different trade-offs, propose 2-3 with your recommendation. Skip this when your human partner has already specified how they want it built, or when there's really only one reasonable way to do it.
+4. **Explore approaches and prototype if useful** — propose 2-3 approaches with your recommendation when they have meaningful trade-offs. Skip the alternatives when the direction is settled. Use a scratch prototype if an open decision would be easier to make by seeing or trying it.
 5. **Present design** — as a single message covering all sections at once; only walk through it section-by-section, pausing after each, if your human partner explicitly asks for that
 6. **Write design doc** — save to `.pro-skills/specs/YYYY-MM-DD-<topic>-design.md` and commit
 7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope (see below)
@@ -52,6 +52,17 @@ Create a task for each of these items and complete them in order:
 - Only propose multiple approaches when they'd genuinely lead to different outcomes — different architectures, different trade-offs, different user experiences. If your human partner already told you how they want it built, or there's really only one reasonable way to do it, skip straight to that approach. Presenting fake alternatives just to check a box wastes their time.
 - When there are real alternatives, propose 2-3 with trade-offs, present them conversationally, lead with your recommendation, and explain why
 - YAGNI ruthlessly - remove unnecessary features from every approach and design
+
+**Optional prototyping**
+
+Name the open decision and what you'd need to see or observe to make it. Build the smallest throwaway artifact that can answer it, in a scratch location outside production source. Choose the lightest tool that can demonstrate it. If comparing variants, make them easy to try side by side or switch between.
+
+- **Functionality or layout.** Use minimal styling and implement only the behavior needed to try the flow or judge the layout.
+- **Visual impact or motion.** Make simple mockups with enough fidelity to judge the intended look or effect. Stub unrelated behavior.
+
+Try the variants on the relevant surface and bring the observations and your recommendation back to the design discussion. Resume the usual design approval and planning flow once the decision is made.
+
+Record the chosen behavior, layout, or visual details in the spec, with the prototype as a reference if useful. Mark it as throwaway and state which shortcuts were for exploration. Identify the production stack and the existing components, primitives, and conventions the implementation should use. Carry that guidance into the implementation plan so a fresh executor can rebuild the approved design idiomatically. For example, a plain HTML/CSS sketch for a Next.js app using Tailwind and shadcn should still be built with the app's shared shadcn components, Tailwind styling conventions, and Next.js image and navigation primitives where appropriate.
 
 **Presenting the design:**
 
