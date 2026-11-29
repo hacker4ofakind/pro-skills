@@ -5,6 +5,8 @@ description: Use after writing-plans saves a plan, when your human partner accep
 
 # Stress-Testing Plans
 
+Load `pro-skills:working-standards` before dispatching reviewers.
+
 ## Overview
 
 A plan written by one agent sees the feature the way its author intends it to be used. This skill sends the spec and plan to independent specialist reviewers, each looking through one lens: design choices, edge cases, maintainability, scale, security and (when there is a GUI) UI/UX. They write reports. You wait for all of them, then compile one verdict for your human partner.

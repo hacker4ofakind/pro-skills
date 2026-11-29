@@ -23,6 +23,8 @@ Spend the detail on decisions that constrain the next steps, checks that change 
 
 Put the recipient's role and first action at the top. Include what they need from the following, in the order they'll use it.
 
+In the handoff's opening, tell the recipient to load `pro-skills:working-standards` along with any other skills the handoff names.
+
 - **Goal and scope** — the outcome the user wants, the phase the recipient owns, and what counts as finished. Name the applicable skills and the spec, plan, and report paths and sections.
 - **Current state** — the repository, checkout or worktree, branch, relevant commits or PRs, and where work or reports live. Mark each relevant phase or session as done, in progress, blocked, or pending. Include approved actions and any approvals still needed.
 - **Decisions and deviations** — user decisions and implementation decisions that were adopted, with the reasons a new session needs to preserve them. Note any still-open decision and identify any spec or plan sections that need updating.

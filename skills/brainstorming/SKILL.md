@@ -5,6 +5,8 @@ description: "Recommended before creative work - creating features, building com
 
 # Brainstorming Ideas Into Designs
 
+Load `pro-skills:working-standards` before starting.
+
 ## Small Changes: No Spec or Plan
 
 When your human partner tells you to work directly on master/main (whichever the repo uses) for a fix or small change, do not write a spec or a plan, and do not update existing ones. Specs and plans are only for new features, or when they explicitly invoke this skill. The same applies to a change that is plainly a fix or tweak. It overrides the habit of keeping `.pro-skills/` specs and plans in step with the build for such changes. A new feature, a stage, or an explicit brainstorming request still gets the full pipeline.
@@ -62,7 +64,7 @@ Name the open decision and what you'd need to see or observe to make it. Build t
 
 Try the variants on the relevant surface and bring the observations and your recommendation back to the design discussion. Resume the usual design approval and planning flow once the decision is made.
 
-Record the chosen behavior, layout, or visual details in the spec, with the prototype as a reference if useful. Mark it as throwaway and state which shortcuts were for exploration. Identify the production stack and the existing components, primitives, and conventions the implementation should use. Carry that guidance into the implementation plan so a fresh executor can rebuild the approved design idiomatically. For example, a plain HTML/CSS sketch for a Next.js app using Tailwind and shadcn should still be built with the app's shared shadcn components, Tailwind styling conventions, and Next.js image and navigation primitives where appropriate.
+Record the chosen behavior, layout, or visual details in the spec, with the prototype as a reference if useful. Mark it as throwaway and state which shortcuts were for exploration. Name the production components and conventions the plan needs to carry forward.
 
 **Presenting the design:**
 

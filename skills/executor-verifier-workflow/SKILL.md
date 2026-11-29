@@ -5,6 +5,8 @@ description: Use for big changes that go brainstorming → spec → plan → exe
 
 # Executor, fixer and verifier sessions
 
+Load `pro-skills:working-standards` before starting.
+
 Applies to big changes that start with `pro-skills:brainstorming` (spec → plan → execute), in every project.
 
 The work is split across separate sessions so that no single session carries the whole stage in its context. I (the orchestrator) start each one in turn with a short brief and hand work from one to the next through the plan file.
@@ -22,7 +24,7 @@ The executor, verification fixer and review fixer all read the full spec and pla
 
 Sessions only know the workflow if they read it. So the first lines of every executor, verification fixer and review fixer brief are:
 
-> Before any work, load `pro-skills:executor-verifier-workflow` (in addition to any skill this brief names). You are the **<role>**. Your steps are: <that role's steps from "The full workflow", in a few lines>. Everything before and after your steps belongs to other sessions: do not do it. Never use subagents (the Agent tool) for any work; to get a clean context, hand off at about 75% (Rule 4); to read a lot, use Grep and targeted Read.
+> Before any work, load `pro-skills:executor-verifier-workflow` (in addition to any skill this brief names). You are the **<role>**. Your steps are: <that role's steps from "The full workflow", in a few lines>. Everything before and after your steps belongs to other sessions: do not do it.
 
 - The brief names the role and its steps, but does not paste the workflow: the skill is where the bigger picture lives (who builds, who verifies, who reviews, what the orchestrator does between them).
 - The **verifier** is the exception: it never reads this skill, the plan or the spec (Rule 2). Its brief stays minimal.
@@ -38,6 +40,7 @@ Sessions only know the workflow if they read it. So the first lines of every exe
 
 - A **separate, fresh verifier session** does all the manual verification. The verification fixer starts it, with `model` and `effort` set explicitly.
 - The verifier gets **minimal context**. The verification fixer (or I) relays only what the verifier needs to run the checks:
+  - a direction to load `pro-skills:working-standards`,
   - the setup (commands, servers, accounts, seed data, ports),
   - the exact steps,
   - the expected result of each check.
@@ -46,29 +49,23 @@ Sessions only know the workflow if they read it. So the first lines of every exe
 
 **Why:** the executor reviewing its own work with full context misses flaws that a clean-context verifier catches, and a minimal-context verifier on Sonnet costs far less.
 
-## Rule 3: Never use a subagent. If starting a session is refused, ask
+## Rule 3: Session approvals
 
-This applies to every session in the workflow, orchestrator included: **no subagents (the Agent tool) for any work**, not for implementing, fixing, verifying, reviewing, or "parallelising" a task. A session that wants a clean context hands off (Rule 4); one that wants to read widely uses Grep and Read.
-
-When a workflow step requires launching a session (an executor, a fixer, or a verifier started by a fixer) and the auto mode permission check blocks it because the user hasn't told me directly to start one, stop and ask in chat whether I can start the session. Wait for a yes, then start it. Do not substitute a subagent.
-
-- **Away mode is the exception.** The user approved the sessions up front (see the `away-mode` skill), so a refusal means something unplanned came up. Ask anyway if the user is reachable. Otherwise record it under "Decisions made while you were away" and still don't substitute a subagent.
-
-**Why:** Subagents have no Stop button, so only I can stop them, which is sometimes undesirable. The user also has much less control over them: model, effort level, permission mode.
+If a permission check blocks a required session launch, ask the user in chat and wait for their yes. If the user is away, follow `pro-skills:away-mode`.
 
 ## Rule 4: Pace the work, one task at a time
 
 Every executor and fixer brief says this:
 
 - Work task by task. When a task is finished, tick its checkbox in the plan, update the task list (`mcp__ccd_turn__update_plan` where the app has it), then start the next one. Don't carry one long unbroken stretch of thinking across several tasks, and don't leave the task list stale until the end.
-- Read what the job needs, not everything twice: use targeted greps and partial reads for large files. Never a subagent (Rule 3).
+- Use targeted searches and partial reads for large files.
 - **Self-checks stay cheap.** The executor runs only what its tasks name (the tests it wrote or the plan lists, plus the typecheck and the project's unit test run). It does not drive a browser, take screenshots by hand, run the manual verification checklist, or start long end-to-end loops beyond the e2e specs the plan names. Everything manual or visual belongs to the verification fixer's verifier. This keeps the executor's context for building.
 - If context nears about 75%, stop at a clean boundary: commit, write a handoff, and report. I start a continuation session (same role, same settings, fresh context) that reads the plan and the handoff and carries on.
 - When the user asks for a handoff to paste into a fresh session or orchestrator, use `pro-skills:session-handoff`.
 
 ## Rule 5: Checkouts and scope
 
-- Sessions I start for a plan work in the main checkout: pass `use_worktree: false` and no `branch_name`. The executor creates the stage branch there, and every later session continues on it. Use a worktree only when the user says so.
+- With the shared checkout default, pass `use_worktree: false` and no `branch_name`. The executor creates the stage branch in the shared checkout, and every later session continues on it.
 - Each session does its own job only: the executor builds, the verification fixer verifies and fixes, the review fixer handles the PR and reviews. A session never starts the next phase itself; I do.
 - A session's brief does not repeat the whole workflow: it opens with the Rule 0 lines, then names its job, the plan file, the heading it writes to, and its stop conditions.
 

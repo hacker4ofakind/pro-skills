@@ -5,6 +5,8 @@ description: Use when the user says "These are small things I want you to handle
 
 # Parallel small fixes (orchestrator mode)
 
+Load `pro-skills:working-standards` and name it in each separate session's brief.
+
 Trigger: the user says "These are small things I want you to handle in parallel" and then lists minor fixes (usually UX bugs), each with a model, effort level, review setting and merge setting.
 
 You are the **orchestrator** for this session. Your only jobs are to start the sub-sessions and then merge or hold their PRs.

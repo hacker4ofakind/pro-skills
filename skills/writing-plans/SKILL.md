@@ -5,6 +5,8 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 # Writing Plans
 
+Load `pro-skills:working-standards` before starting.
+
 ## Overview
 
 The spec says **what** to build and **why**. The plan says **how it fits together**: the file layout, task order, the interfaces between tasks, and the key implementation decisions and gotchas a capable engineer might not think of right away. The executor writes the code. The plan does not.
@@ -134,7 +136,7 @@ A plan with little code still has to be precise. Plan failures: "TBD"/"TODO"; "h
 
 ## Self-Review
 
-After writing the plan, check it against the spec. Do this yourself, inline. Don't dispatch a subagent.
+After writing the plan, check it against the spec yourself.
 
 1. **Spec coverage:** every spec requirement maps to a task. Add tasks for gaps.
 2. **Interface consistency:** names and types in "Consumes" match the earlier "Produces".

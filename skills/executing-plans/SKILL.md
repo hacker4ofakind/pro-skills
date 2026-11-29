@@ -5,6 +5,8 @@ description: Use when you have a written implementation plan to execute in a sep
 
 # Executing Plans
 
+Load `pro-skills:working-standards` before starting.
+
 ## Overview
 
 Load plan, review critically, execute all tasks, report when complete.
@@ -14,10 +16,9 @@ Load plan, review critically, execute all tasks, report when complete.
 ## The Process
 
 ### Step 1: Load and Review Plan
-1. **Determine workspace strategy — the default is NO worktree.** A plan that names a branch strategy ("new branch", "feature branch", "on master") is not, by itself, a request for an isolated workspace. Branches and worktrees are different things, and most plans mean only the former.
+1. **Determine the branch and workspace** using the shared checkout default.
    - **Plan/spec/prompt names a branch, no worktree mentioned?** Create/checkout that branch in the current workspace (`git checkout -b <branch>`).
-   - **Nothing specified, or told to work on master/main?** Work in place on the current branch, with your human partner's explicit consent for master. Never start implementation on master without it. No worktree, no new branch, unasked.
-   - **Already in a linked worktree** (`git rev-parse --git-dir` differs from `--git-common-dir`, and it isn't a submodule)? Continue there.
+   - **Nothing specified, or told to work on master/main?** Work on the current branch. Get your human partner's explicit consent before implementing on the default branch.
    - **Worktree explicitly requested** (the invoking prompt, plan or spec says "worktree" or "isolated workspace", not just "branch")? Create one with the native worktree tool (`EnterWorktree`), falling back to `git worktree add` only if you have none.
 2. Read plan file
 3. Review critically - identify any questions or concerns about the plan

@@ -5,11 +5,13 @@ description: Use when the user says they're away or about to leave (e.g. "I have
 
 # Away mode
 
+Load `pro-skills:working-standards` before starting.
+
 Don't stop to ask questions. The user usually gives a detailed prompt of everything they want done before coming back. If they didn't, or you hit issues, make the most reasonable call, record it in a "Decisions made while you were away" list, and keep going. When they return, include that list in your report.
 
 ## Sessions needed while away
 
-If the workflow will require launching sessions, ask permission for every session you can plan to start (executors, verifiers, etc.) before starting any work and before they leave. Present them as one list and get approval up front, so you aren't blocked by the permission check while they're gone. Don't substitute subagents for sessions. If a session start is refused anyway, something unplanned came up: ask if they're reachable, otherwise record it under "Decisions made while you were away". (See Rule 3 in `superpowers:executor-verifier-workflow`.)
+If the workflow will require launching sessions, ask permission for every session you can plan to start (executors, verifiers, etc.) before starting any work and before they leave. Present them as one list and get approval up front, so you aren't blocked by the permission check while they're gone. If a session start is refused, ask if the user is reachable. Otherwise record it under "Decisions made while you were away".
 
 ## Follow-ups
 
