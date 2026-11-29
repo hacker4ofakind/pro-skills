@@ -40,7 +40,14 @@ For local development, point the marketplace at your checkout instead:
 
 ### Codex
 
-The plugin manifest is in [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) and the marketplace entry is in [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json). Add this repo as a Codex plugin marketplace and install `pro-skills`.
+From the root of this checkout, run these commands to register the marketplace and install Pro Skills.
+
+```sh
+codex plugin marketplace add .
+codex plugin add pro-skills@pro-skills-dev
+```
+
+If the Codex desktop app is open, restart it after installation.
 
 ## Where files go
 
