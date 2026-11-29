@@ -12,6 +12,7 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 | `executing-plans` | You have a written plan to execute in a separate session with review checkpoints. |
 | `executor-verifier-workflow` | Big changes that go brainstorming, spec, plan, execute. Covers starting the executor session and a clean-context verifier session. |
 | `session-handoff` | You want a pasteable prompt for a fresh session or orchestrator. Sizes the handoff to the work left and explains how to resume, including how to check work still in flight. |
+| `eval-skill` | You want to see whether a skill changes agent behavior on a realistic task. Runs a matched comparison and scores the results against observable criteria. |
 | `verification-before-completion` | Before claiming work is done, fixed, or passing. Requires running the verification commands first. |
 
 The reviewers used by `stress-testing-plans` live in [`agents/`](agents).
