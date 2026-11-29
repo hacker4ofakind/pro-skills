@@ -52,6 +52,7 @@ Every executor and fixer brief says this:
 - Read what the job needs, not everything twice: use targeted greps or subagents for large files.
 - **Self-checks stay cheap.** The executor runs only what its tasks name (the tests it wrote or the plan lists, plus the typecheck and the project's unit test run). It does not drive a browser, take screenshots by hand, run the manual verification checklist, or start long end-to-end loops beyond the e2e specs the plan names. Everything manual or visual belongs to the verification fixer's verifier. This keeps the executor's context for building.
 - If context nears about 75%, stop at a clean boundary: commit, write a handoff, and report. I start a continuation session (same role, same settings, fresh context) that reads the plan and the handoff and carries on.
+- When the user asks for a handoff to paste into a fresh session or orchestrator, use `pro-skills:session-handoff`.
 
 ## Rule 5: Checkouts and scope
 

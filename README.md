@@ -11,6 +11,7 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 | `stress-testing-plans` | After a plan is saved. Independent reviewers check the spec and plan for design, edge cases, maintainability, scale, security, and UI/UX (only when there is a GUI). |
 | `executing-plans` | You have a written plan to execute in a separate session with review checkpoints. |
 | `executor-verifier-workflow` | Big changes that go brainstorming, spec, plan, execute. Covers starting the executor session and a clean-context verifier session. |
+| `session-handoff` | You want a pasteable prompt for a fresh session or orchestrator. Sizes the handoff to the work left and explains how to resume, including how to check work still in flight. |
 | `verification-before-completion` | Before claiming work is done, fixed, or passing. Requires running the verification commands first. |
 
 The reviewers used by `stress-testing-plans` live in [`agents/`](agents).
