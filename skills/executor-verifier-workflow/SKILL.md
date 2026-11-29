@@ -18,6 +18,16 @@ The work is split across separate sessions so that no single session carries the
 
 The executor, verification fixer and review fixer all read the full spec and plan, so they know what was built and why. The verifier never does.
 
+## Rule 0: Every session reads this skill, and I say so in its brief
+
+Sessions only know the workflow if they read it. So the first lines of every executor, verification fixer and review fixer brief are:
+
+> Before any work, load `pro-skills:executor-verifier-workflow` (in addition to any skill this brief names). You are the **<role>**. Your steps are: <that role's steps from "The full workflow", in a few lines>. Everything before and after your steps belongs to other sessions: do not do it. Never use subagents (the Agent tool) for any work; to get a clean context, hand off at about 75% (Rule 4); to read a lot, use Grep and targeted Read.
+
+- The brief names the role and its steps, but does not paste the workflow: the skill is where the bigger picture lives (who builds, who verifies, who reviews, what the orchestrator does between them).
+- The **verifier** is the exception: it never reads this skill, the plan or the spec (Rule 2). Its brief stays minimal.
+- Roles and who starts whom: I start the executor and the verification fixer and the review fixer. The verification fixer starts the verifier. Nobody else starts sessions for the plan's work.
+
 ## Rule 1: Model and effort are set explicitly
 
 - Whenever I start any of these sessions with `start_session`, I always pass `model` (`claude-sonnet-5-5`) and `effort` from the table. Never let a session inherit model or effort from me.
@@ -36,7 +46,9 @@ The executor, verification fixer and review fixer all read the full spec and pla
 
 **Why:** the executor reviewing its own work with full context misses flaws that a clean-context verifier catches, and a minimal-context verifier on Sonnet costs far less.
 
-## Rule 3: If starting a session is refused, ask. Never fall back to a subagent
+## Rule 3: Never use a subagent. If starting a session is refused, ask
+
+This applies to every session in the workflow, orchestrator included: **no subagents (the Agent tool) for any work**, not for implementing, fixing, verifying, reviewing, or "parallelising" a task. A session that wants a clean context hands off (Rule 4); one that wants to read widely uses Grep and Read.
 
 When a workflow step requires launching a session (an executor, a fixer, or a verifier started by a fixer) and the auto mode permission check blocks it because the user hasn't told me directly to start one, stop and ask in chat whether I can start the session. Wait for a yes, then start it. Do not substitute a subagent.
 
@@ -49,7 +61,7 @@ When a workflow step requires launching a session (an executor, a fixer, or a ve
 Every executor and fixer brief says this:
 
 - Work task by task. When a task is finished, tick its checkbox in the plan, update the task list (`mcp__ccd_turn__update_plan` where the app has it), then start the next one. Don't carry one long unbroken stretch of thinking across several tasks, and don't leave the task list stale until the end.
-- Read what the job needs, not everything twice: use targeted greps or subagents for large files.
+- Read what the job needs, not everything twice: use targeted greps and partial reads for large files. Never a subagent (Rule 3).
 - **Self-checks stay cheap.** The executor runs only what its tasks name (the tests it wrote or the plan lists, plus the typecheck and the project's unit test run). It does not drive a browser, take screenshots by hand, run the manual verification checklist, or start long end-to-end loops beyond the e2e specs the plan names. Everything manual or visual belongs to the verification fixer's verifier. This keeps the executor's context for building.
 - If context nears about 75%, stop at a clean boundary: commit, write a handoff, and report. I start a continuation session (same role, same settings, fresh context) that reads the plan and the handoff and carries on.
 - When the user asks for a handoff to paste into a fresh session or orchestrator, use `pro-skills:session-handoff`.
@@ -58,7 +70,7 @@ Every executor and fixer brief says this:
 
 - Sessions I start for a plan work in the main checkout: pass `use_worktree: false` and no `branch_name`. The executor creates the stage branch there, and every later session continues on it. Use a worktree only when the user says so.
 - Each session does its own job only: the executor builds, the verification fixer verifies and fixes, the review fixer handles the PR and reviews. A session never starts the next phase itself; I do.
-- A fixer's brief must not repeat the whole workflow. It names its job, the plan file, the heading it writes to, and its stop conditions.
+- A session's brief does not repeat the whole workflow: it opens with the Rule 0 lines, then names its job, the plan file, the heading it writes to, and its stop conditions.
 
 ## The "Differences" headings
 
