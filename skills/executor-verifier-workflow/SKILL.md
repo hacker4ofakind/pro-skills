@@ -109,5 +109,6 @@ CodeRabbit Plus posts its review on the GitHub pull request. Check project memor
 - **Automatic reviews off.** Apply the GitHub label `coderabbit-plus:full` to the PR for the first review. After pushing fixes, apply `coderabbit-plus:commit` to review the latest commit. Use `coderabbit-plus:full` if the fixes span multiple commits and need to be reviewed together. If the desired label is already on the PR, remove it and reapply it after the push.
 - **When the review arrives.** If you are a Clot, your webhook automatically notifies you when the review is posted. Open the PR to read the completed review for the relevant commit. The status comment can show that the job is queued or running. A clean review explicitly says no issues were found.
 - Apply findings that hold up against the code and explain any you decline.
+- **Failing CI during review fixes.** If the review fixer is notified of failing CI while working through review findings, finish the review fixes first, then fix CI. Put both sets of fixes in a single commit and push once so the next review can evaluate them together.
 
 Project-specific details (branch naming, commit style, how many rounds, when to stop, which findings to skip) still come from that project's memory and CLAUDE.md.
