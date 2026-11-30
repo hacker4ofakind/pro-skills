@@ -11,6 +11,8 @@ Load `pro-skills:working-standards` before starting.
 
 When your human partner tells you to work directly on master/main (whichever the repo uses) for a fix or small change, do not write a spec or a plan, and do not update existing ones. Specs and plans are only for new features, or when they explicitly invoke this skill. The same applies to a change that is plainly a fix or tweak. It overrides the habit of keeping `.pro-skills/` specs and plans in step with the build for such changes. A new feature, a stage, or an explicit brainstorming request still gets the full pipeline.
 
+For these small changes, follow the Documentation sync checklist in `pro-skills:working-standards` and include affected tracked updates in the same commit as the fix.
+
 **Why:** For small changes the spec/plan overhead is wasted; the code and git history are the record (stated 2026-11-22, after a small change to how Clots learn about each other).
 
 Help turn ideas into fully formed designs and specs through natural collaborative dialogue.

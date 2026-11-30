@@ -20,6 +20,18 @@ description: Apply shared standards when planning or implementing software, chan
 - Delete obsolete or redundant memory files and remove their index entries. A note that merely repeats a skill, project instructions, or an obvious fact can go. If it contains a durable project-specific exception, keep only that exception and keep the index accurate.
 - When queued work ships, delete the queue entry and its index entry if it had its own file. If a file contains other pending items, remove only the completed item and update the index if needed. Keep implementation history in the project's normal records. Save a durable, non-obvious fact separately only if it will guide future work.
 
+## Documentation sync
+
+Before committing a standalone change or finalizing a larger workflow, review the final implementation diff and inspect the relevant material in each category below. Update anything the change makes inaccurate or incomplete. Apply this check to fixes and tweaks as well as features.
+
+- README files and relevant material under `docs/`.
+- Applicable `AGENTS.md` and `CLAUDE.md`. Follow references to the file that owns the guidance and check that the references still resolve.
+- Project memory and its index. Apply the Memory rules above to stale facts, superseded decisions, completed work, and durable new facts. Handle local memory through the harness's normal permissions.
+- Examples, sample configuration, API and CLI references, migration and deployment instructions, and release notes the project maintains.
+- Screenshots, diagrams, and retained design artifacts used as references, including Claude Design, Clots Clapboards, and HTML mockups. Update affected artifacts or mark them superseded.
+
+Include affected tracked updates in the implementation commit for a standalone change or in the docs commit when the workflow calls for one. In the completion report, briefly name what changed or state that the check found no affected material. Flag affected material you could not verify or update.
+
 ## Implementation
 
 - Use the smallest scratch prototype that answers the open question. Carry its approved behavior and design into production using the project's existing components, conventions, and the idioms of its installed stack. Inspect nearby code and project guidance before choosing an implementation. Prefer shared components and framework primitives over recreating their behavior locally.
