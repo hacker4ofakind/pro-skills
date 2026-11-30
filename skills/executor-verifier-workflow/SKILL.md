@@ -107,7 +107,8 @@ CodeRabbit Plus posts its review on the GitHub pull request. Check project memor
 
 - **Automatic reviews on.** Opening a PR ready for review triggers a full review. Pushing fixes to the PR branch triggers a follow-up review.
 - **Automatic reviews off.** Apply the GitHub label `coderabbit-plus:full` to the PR for the first review. After pushing fixes, apply `coderabbit-plus:commit` to review the latest commit. Use `coderabbit-plus:full` if the fixes span multiple commits and need to be reviewed together. If the desired label is already on the PR, remove it and reapply it after the push.
-- **When the review arrives.** If you are a Clot, your webhook automatically notifies you when the review is posted. Open the PR to read the completed review for the relevant commit. The status comment can show that the job is queued or running. A clean review explicitly says no issues were found.
+- **Wait for the review.** Clots receive a webhook notification when the review is posted. In the Claude Code desktop app, auto-fix provides that notification when enabled. If this session receives automatic notifications, tell the user you’ll resume when notified. Otherwise, check the PR yourself for the posted review.
+- **Read the completed review.** Open the PR and read the review for the relevant commit. If the status comment says the review is queued or running, keep waiting. A clean review explicitly says no issues were found.
 - Apply findings that hold up against the code and explain any you decline.
 - **Failing CI during review fixes.** If the review fixer is notified of failing CI while working through review findings, finish the review fixes first, then fix CI. Put both sets of fixes in a single commit and push once so the next review can evaluate them together.
 
