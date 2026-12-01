@@ -1,6 +1,6 @@
 ---
 name: working-standards
-description: Apply shared standards when planning or implementing software, changing dependencies, maintaining agent memory, or deciding whether to delegate work or isolate a checkout.
+description: Apply shared standards when planning or implementing software, running CodeRabbit-Plus PR reviews, changing dependencies, maintaining agent memory, or deciding whether to delegate work or isolate a checkout.
 ---
 
 # Working Standards
@@ -19,6 +19,19 @@ description: Apply shared standards when planning or implementing software, chan
 
 - Delete obsolete or redundant memory files and remove their index entries. A note that merely repeats a skill, project instructions, or an obvious fact can go. If it contains a durable project-specific exception, keep only that exception and keep the index accurate.
 - When queued work ships, delete the queue entry and its index entry if it had its own file. If a file contains other pending items, remove only the completed item and update the index if needed. Keep implementation history in the project's normal records. Save a durable, non-obvious fact separately only if it will guide future work.
+
+## CodeRabbit-Plus PR reviews
+
+When the task calls for a CodeRabbit-Plus review, check project memory for whether automatic reviews are enabled. Automatic reviews are off by default. CodeRabbit-Plus posts its review on the GitHub pull request.
+
+- **Automatic reviews on.** Opening a PR ready for review triggers a full review. Pushing fixes to the PR branch triggers a follow-up review.
+- **Automatic reviews off.** Apply the GitHub label `coderabbit-plus:full` to the PR for the first review. After pushing fixes, apply `coderabbit-plus:commit` to review the latest commit. Use `coderabbit-plus:full` if the fixes span multiple commits and need to be reviewed together. If the desired label is already on the PR, remove it and reapply it after the push.
+- **Wait for the review.** Clots receives a webhook notification when the review is posted. In the Claude Code desktop app, auto-fix provides that notification when enabled. If this session receives automatic notifications, tell the user you’ll resume when notified. Otherwise, check the PR yourself for the posted review.
+- **Read the completed review.** Open the PR and read the review for the relevant commit. If the status comment says the review is queued or running, keep waiting. A clean review explicitly says no issues were found.
+- Apply findings that hold up against the code and explain any you decline.
+- **Failing CI during review fixes.** If you learn that CI is failing while working through review findings, finish the review fixes first, then fix CI. Put both sets of fixes in a single commit and push once so the next review can evaluate them together.
+
+Use the applicable workflow and project guidance, including project memory and `CLAUDE.md`, for the number of rounds and when to stop.
 
 ## Documentation sync
 

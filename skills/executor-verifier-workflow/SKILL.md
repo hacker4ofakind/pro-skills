@@ -16,7 +16,7 @@ The work is split across separate sessions so that no single session carries the
 | Executor | Implements the whole spec and plan | Sonnet 5.5, high |
 | Verification fixer | Starts the verifier, fixes what it finds, two rounds | Sonnet 5.5, high |
 | Verifier | Clean-context manual checks | Sonnet 5.5, medium (small or medium change) or high (big change) |
-| Review fixer | Opens the PR, reads the CodeRabbit Plus reviews, fixes them, up to two rounds | Sonnet 5.5, medium |
+| Review fixer | Opens the PR, reads the CodeRabbit-Plus reviews, fixes them, up to two rounds | Sonnet 5.5, medium |
 
 The executor, verification fixer and review fixer all read the full spec and plan, so they know what was built and why. The verifier never does.
 
@@ -91,7 +91,7 @@ These headings are temporary. They never survive into the final spec and plan.
    1. Starts a verifier (Rule 2) to run the plan's manual verification checklist and reports per check.
    2. Fixes the failures, then starts a verifier again (round two) to redo every non-passing check (failed, couldn't set up, etc.) plus a few passing ones for regression.
    3. Stops after round two. Whatever still fails is not fixed in a loop: it is reported to me as a list of check, evidence and suspected cause, and it stays out of the PR until I decide with the user. Every change made because of failing verification is logged under `Differences after verification`. It commits and reports.
-4. **Review fixer.** I start it. It opens the PR ready for review and follows [CodeRabbit Plus PR reviews](#coderabbit-plus-pr-reviews): evaluates the findings, fixes the valid ones, pushes, and does a second round if there were more than two findings in the first. It logs changes under `Differences after review rounds`, commits and reports.
+4. **Review fixer.** I start it. It opens the PR ready for review and follows the CodeRabbit-Plus PR reviews section in `pro-skills:working-standards`. It evaluates the findings, fixes the valid ones, pushes, and does a second round if there were more than two findings in the first. It logs changes under `Differences after review rounds`, commits and reports.
 5. **Consolidation (me).** I read the three headings and merge them into one list of what was done differently. When the same task or section appears in more than one heading, the later phase wins (review rounds over verification over execution).
 6. **Spec and plan rewrite (me).** I apply that list to the spec and the plan in place, so they describe only the way it was built and read as if that had been the design from the very start. No "changed from", "removed" or changelog notes. Then I delete the three `Differences` headings and any handoff notes. The plan should replay to the code as built.
 7. **One docs commit (me).** Before committing the spec and plan change, I apply the Documentation sync checklist in `pro-skills:working-standards` against the reviewed implementation. Then I commit the tracked updates together with the spec and plan rewrite as a single docs commit and push it to the PR branch. I report the result of the checklist to the user in chat.
@@ -100,16 +100,5 @@ These headings are temporary. They never survive into the final spec and plan.
     - Squash-merge it and delete the branch remotely in the same `gh` command
     - Delete the branch locally.
     - Fast-forward the local default branch.
-
-## CodeRabbit Plus PR reviews
-
-CodeRabbit Plus posts its review on the GitHub pull request. Check project memory for whether automatic reviews are enabled. Automatic reviews are off by default.
-
-- **Automatic reviews on.** Opening a PR ready for review triggers a full review. Pushing fixes to the PR branch triggers a follow-up review.
-- **Automatic reviews off.** Apply the GitHub label `coderabbit-plus:full` to the PR for the first review. After pushing fixes, apply `coderabbit-plus:commit` to review the latest commit. Use `coderabbit-plus:full` if the fixes span multiple commits and need to be reviewed together. If the desired label is already on the PR, remove it and reapply it after the push.
-- **Wait for the review.** Clots receive a webhook notification when the review is posted. In the Claude Code desktop app, auto-fix provides that notification when enabled. If this session receives automatic notifications, tell the user you’ll resume when notified. Otherwise, check the PR yourself for the posted review.
-- **Read the completed review.** Open the PR and read the review for the relevant commit. If the status comment says the review is queued or running, keep waiting. A clean review explicitly says no issues were found.
-- Apply findings that hold up against the code and explain any you decline.
-- **Failing CI during review fixes.** If the review fixer is notified of failing CI while working through review findings, finish the review fixes first, then fix CI. Put both sets of fixes in a single commit and push once so the next review can evaluate them together.
 
 Project-specific details (branch naming, commit style, how many rounds, when to stop, which findings to skip) still come from that project's memory and CLAUDE.md.

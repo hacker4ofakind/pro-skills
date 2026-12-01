@@ -15,7 +15,7 @@ You are the **orchestrator** for this session. Your only jobs are to start the s
 
 1. Start one sub-session per fix, each in **its own worktree and branch**, with the model and effort the user specified for that fix (set both explicitly).
 2. The sub-session fixes the bug and opens a PR.
-3. **Review:** if the user said to use a CodeRabbit-Plus round for that fix, the sub-session runs **one** round itself (never two, since these are small). If they didn't, it runs none. This overrides any saved memory saying two rounds are needed.
+3. **Review:** if the user said to use a CodeRabbit-Plus round for that fix, the sub-session runs **one** round itself using the CodeRabbit-Plus PR reviews section in `pro-skills:working-standards`. If they didn't, it runs none. This overrides any saved memory saying two rounds are needed.
 4. The sub-session only reports back to you once everything it needed to do is finished (fix, PR, review round if requested).
 5. **Merge:** if the user said you may merge that fix, merge the PR when the sub-session reports back. If they didn't, or said they need to verify it in their browser, **hold off** and leave the PR open for them to review.
 
