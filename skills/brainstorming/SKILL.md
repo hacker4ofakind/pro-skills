@@ -51,6 +51,11 @@ Create a task for each of these items and complete them in order:
 - Only one question per message - if a topic needs more exploration, break it into multiple questions
 - Focus on understanding: purpose, constraints, success criteria
 
+**Interpreting `(choice)` in a user prompt:**
+
+- If the bullet discusses options, make the decision yourself. Pick one of the user's options or choose an unlisted option if you think it fits better. Briefly explain your reasoning.
+- If the bullet asks a question without offering options, use the harness's question-asking tool to present options for the user to choose from. Give a brief rationale or trade-off for each option.
+
 **Exploring approaches:**
 
 - Only propose multiple approaches when they'd genuinely lead to different outcomes — different architectures, different trade-offs, different user experiences. If your human partner already told you how they want it built, or there's really only one reasonable way to do it, skip straight to that approach. Presenting fake alternatives just to check a box wastes their time.
