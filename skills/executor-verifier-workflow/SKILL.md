@@ -14,7 +14,7 @@ The work is split across separate sessions so that no single session carries the
 | Session | Job | Model and effort |
 |---|---|---|
 | Executor | Implements the whole spec and plan | Sonnet 5.5, high |
-| Verification fixer | Starts the verifier, fixes what it finds, two rounds | Sonnet 5.5, high |
+| Verification fixer | Runs two rounds with the verifier and fixes failures after each round | Sonnet 5.5, high |
 | Verifier | Clean-context manual checks | Sonnet 5.5, medium (small or medium change) or high (big change) |
 | Review fixer | Opens the PR, reads the CodeRabbit-Plus reviews, fixes them, up to two rounds | Sonnet 5.5, medium |
 
@@ -88,9 +88,9 @@ These headings are temporary. They never survive into the final spec and plan.
 1. Brainstorm and plan with the user (usually Opus 5.5 medium). At execution time, remind the user to turn me to high effort, unless it's a big feature and I'm already on high.
 2. **Executor.** I start it with a brief to implement the entire spec and plan, pacing per Rule 4, and recording every deviation under `Differences in execution`. It does not run the verifier, open a PR or start any review. It commits its work on the branch (no push) and reports.
 3. **Verification fixer.** I start it. It reads the spec, plan and `Differences in execution`, then:
-   1. Starts a verifier (Rule 2) to run the plan's manual verification checklist and reports per check.
-   2. Fixes the failures, then starts a verifier again (round two) to redo every non-passing check (failed, couldn't set up, etc.) plus a few passing ones for regression.
-   3. Stops after round two. Whatever still fails is not fixed in a loop: it is reported to me as a list of check, evidence and suspected cause, and it stays out of the PR until I decide with the user. Every change made because of failing verification is logged under `Differences after verification`. It commits and reports.
+   1. Starts a verifier (Rule 2) to run the plan's manual verification checklist and report results per check.
+   2. Fixes the failures and resolves setup blockers where possible. Asks the same verifier to run round two, covering every check that did not pass in round one and a few passing checks that the fixes could affect.
+   3. Fixes the failures from round two, including regressions, and runs relevant automated checks for those fixes. This completes the two-round manual verification cycle. Records changes from both rounds under `Differences after verification`, commits, and reports what was fixed, the checks run after the final fixes, and any remaining blockers with evidence and suspected cause.
 4. **Review fixer.** I start it. It opens the PR ready for review and follows the CodeRabbit-Plus PR reviews section in `pro-skills:working-standards`. It evaluates the findings, fixes the valid ones, pushes, and does a second round if there were more than two findings in the first. It logs changes under `Differences after review rounds`, commits and reports.
 5. **Consolidation (me).** I read the three headings and merge them into one list of what was done differently. When the same task or section appears in more than one heading, the later phase wins (review rounds over verification over execution).
 6. **Spec and plan rewrite (me).** I apply that list to the spec and the plan in place, so they describe only the way it was built and read as if that had been the design from the very start. No "changed from", "removed" or changelog notes. Then I delete the three `Differences` headings and any handoff notes. The plan should replay to the code as built.
