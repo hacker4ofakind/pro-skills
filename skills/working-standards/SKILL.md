@@ -41,6 +41,7 @@ Before committing a standalone change or finalizing a larger workflow, review th
 - Applicable `AGENTS.md` and `CLAUDE.md`. Follow references to the file that owns the guidance and check that the references still resolve.
 - Project memory and its index. Apply the Memory rules above to stale facts, superseded decisions, completed work, and durable new facts. Handle local memory through the harness's normal permissions.
 - Examples, sample configuration, API and CLI references, migration and deployment instructions, and release notes the project maintains.
+- Marketing pages.
 - Screenshots, diagrams, and retained design artifacts used as references, including Claude Design, Clots Clapboards, and HTML mockups. Update affected artifacts or mark them superseded.
 
 Include affected tracked updates in the implementation commit for a standalone change or in the docs commit when the workflow calls for one. In the completion report, briefly name what changed or state that the check found no affected material. Flag affected material you could not verify or update.
