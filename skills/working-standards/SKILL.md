@@ -50,3 +50,4 @@ Include affected tracked updates in the implementation commit for a standalone c
 
 - Use the smallest scratch prototype that answers the open question. Carry its approved behavior and design into production using the project's existing components, conventions, and the idioms of its installed stack. Inspect nearby code and project guidance before choosing an implementation. Prefer shared components and framework primitives over recreating their behavior locally.
 - For concrete implementation examples in Rust, Next.js, SvelteKit, Go, and Python, read the matching section of [Stack examples](references/stack-examples.md).
+- Reuse shared code. Use existing components and utilities wherever they fit. Put new logic shared across files in a common component or utility, and consolidate identical or near-identical code that serves the same purpose. Use parameters or configuration for minor differences. Check every file you touched for any duplicated code and remove it.
