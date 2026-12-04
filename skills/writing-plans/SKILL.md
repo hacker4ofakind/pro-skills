@@ -60,7 +60,7 @@ Do not commit after every task. Commit once, at the end, when everything is impl
 ````markdown
 # [Feature / Stage Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: pro-skills:executing-plans. This plan gives structure and decisions, not code. You write the implementation (TDD per task). Track tasks with the checkboxes. After all tasks, run the **Manual Verification Checklist** (or hand it to the user if they asked to do it), then fill in **Implementation Notes**.
+> **Execution workflow** — Use `pro-skills:executing-plans` for session roles, manual verification, and recording deviations. The executor implements the tasks with TDD and tracks them with the checkboxes.
 
 **Goal:** [One sentence]
 **Specs:** [Path to this stage's spec; path to parent spec if multi-stage]
@@ -106,20 +106,18 @@ Do not commit after every task. Commit once, at the end, when everything is impl
   1. [Exact action: URL, element, request, command]
   2. [...]
 - **Expected:** [Exact text, status, fields, log line. Also what must NOT happen]
-- **How the executor runs it:** [Playwright / curl / CLI / script], or `[user-only]` with the reason
+- **Method:** [Browser / HTTP / CLI / script], or `[user-only]` with the reason
 
 [...repeat...]
 
 ## Out of Scope
 [What belongs to a later stage or not at all.]
 
-## Implementation Notes
-_Filled in by the executor: deviations and why, changed names/interfaces, surprises, notes for the next stage's planner._
 ````
 
 ## Manual Verification Checklist
 
-Every plan includes one. Unit tests prove the pieces work. This checklist proves the stage works the way the spec intends when someone actually uses it. Either the executor runs it (Playwright for websites, HTTP requests for APIs, the CLI for tools, or whatever fits what's being built) or your human partner runs it by hand. So write every item so a person with no context could follow it exactly.
+Every plan includes one. Write each end-to-end check so the orchestrator can give it to the clean-context verifier without sharing the spec or plan. Include any setup and prerequisites needed to run it. The orchestrator hands off `[user-only]` checks to your human partner.
 
 Be thorough:
 - **Cover every user-facing behaviour in the spec:** the main flows, then the edge cases and failure paths (bad input, empty states, permissions, interrupted operations, persistence across restarts, whatever applies).
@@ -148,26 +146,18 @@ Fix inline and move on.
 
 ## Execution Handoff
 
-After saving the plan, first offer the optional review:
+After saving the plan, offer the optional review when it would help and the user has left the decision open:
 
 **"Plan saved to `.pro-skills/plans/<filename>.md`. Before executing, I recommend a multi-faceted review: independent reviewers check the spec and plan for design choices, edge cases, maintainability, scale, security[, and UI/UX]. Gotchas they find get added to the plan, and anything that changes scope or a design choice comes back to you. It runs several subagents, so it takes a while and costs more tokens. Want me to run it?"**
 
-**If yes:** REQUIRED SUB-SKILL: pro-skills:stress-testing-plans. When it's finished, come back here and offer the execution options below.
+If accepted, use `pro-skills:stress-testing-plans` and return here when the review is complete. If the review is skipped, go straight to the handoff.
 
-**If no:** go straight to the execution options:
+The handoff is a single copyable Markdown code block for the user to paste into a fresh session set to high effort. Fill in the actual repo-relative paths. If multiple specs are required, list each path. End the planning session with just the block:
 
-**"Two options:**
-
-**1. Fresh Session (recommended)**: start a new session, attach the spec(s) and this plan, and ask for it to be implemented with pro-skills:executing-plans. When it's merged, come back here and I'll read the plan's Implementation Notes and the actual code to plan the next stage.
-
-**2. Inline Execution**: I execute it in this session with executing-plans.
-
-**Which approach?"**
-
-**If Fresh Session:** do nothing more here. Tell your human partner which files to attach and wait.
-
-**If Inline:** REQUIRED SUB-SKILL: pro-skills:executing-plans.
+```md
+/pro-skills:executing-plans You are the orchestrator for this spec: `<spec relative path>`. The execution plan is at `<plan relative path>`. Before starting, ask me any questions that need my input or tell me about any actions only I can take.
+```
 
 ## Returning After Execution (multi-stage work)
 
-When your human partner comes back after a stage is merged, catch up cheaply before planning the next stage. Read the plan's **Implementation Notes** first, then `git log`/`git diff --stat` for the merged range. Only then read the specific files the next stage touches. Don't re-read the whole implementation.
+When your human partner comes back after a stage is merged, read its consolidated spec and plan, then check `git log` and `git diff --stat` for the merged range. Use those to identify the specific files the next stage touches.

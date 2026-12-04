@@ -74,7 +74,7 @@ Follow `compiling-reports.md` in this skill's directory. In short: verify each f
 2. **Your call**: probably true, but it might cut against what your human partner wants (scope, cost, a dependency, a UX tradeoff). Ask.
 3. **Design choices to re-evaluate**: decisions a reviewer pushed back on, each with the reason it might not be the best choice and the alternative.
 
-Then hand back to writing-plans' execution options.
+Then return to the execution handoff in `pro-skills:writing-plans`.
 
 ## Red Flags
 

@@ -50,4 +50,4 @@ Kept N of M findings (dropped: X duplicates, Y not plausible, Z already covered)
 Reports: [review directory path]
 ```
 
-Then wait. Once your human partner answers buckets 2 and 3, apply what they approved to the plan (including any held bucket 1 items), and offer writing-plans' execution handoff again.
+If buckets 2 or 3 need a decision, wait for your human partner's answers and apply the approved changes, including any held bucket 1 items. Once the review is complete, return to the execution handoff in `pro-skills:writing-plans`.
