@@ -49,6 +49,6 @@ Apply this skill to the interface in scope. Use the brief and the project's exis
 
 ## New design systems
 
-When a new interface needs a visual system and the brief leaves it open, offer three starting token sets from `python "<skill-dir>/scripts/generate_design_systems.py"`. Use `--seed` with an integer to reproduce a set of options. The script prints JSON with Google Fonts family names, OKLCH colors, and CSS radius values.
+When a new interface needs a visual system and the brief leaves it open, offer three starting token sets from `python "<skill-dir>/scripts/generate_design_systems.py"`. The script needs internet access to read the public Google Fonts catalog and Analytics feeds. It prints JSON with eligible Latin font families, OKLCH colors, and CSS radius values. Use `--seed` with an integer to reproduce options while the eligible font pools stay the same.
 
 Use `on-primary` for text on primary fills. Each theme includes `accent-strong` for meaningful graphics and `border` for boundaries that need to be visible. See [visual design](references/visual-design.md) for how to use these tokens.

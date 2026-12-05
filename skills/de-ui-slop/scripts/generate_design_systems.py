@@ -5,25 +5,9 @@ import argparse
 import json
 import math
 import random
+from urllib.error import URLError
 
-HEADING_FONTS = (
-    "Archivo", "Asul", "Barlow Condensed", "Bricolage Grotesque",
-    "Chivo", "Cormorant Garamond", "DM Sans", "DM Serif Text", "Fahkwang",
-    "Gloock", "Manrope", "Montagu Slab", "News Cycle", "Playfair Display",
-    "Unbounded",
-)
-
-BODY_FONTS = (
-    "Archivo", "Atkinson Hyperlegible", "Chivo", "DM Sans",
-    "Hedvig Letters Sans", "IBM Plex Sans", "Manrope", "Mulish", "Overpass",
-    "Public Sans", "Rethink Sans", "Source Sans 3", "Work Sans",
-)
-
-MONO_FONTS = (
-    "Azeret Mono", "DM Mono", "IBM Plex Mono", "Inconsolata", "Martian Mono",
-    "Red Hat Mono", "Roboto Mono", "Source Code Pro", "Space Mono",
-)
-SHARED_FONTS = tuple(family for family in HEADING_FONTS if family in BODY_FONTS)
+from google_fonts import load_font_pools, select_fonts
 
 RADIUS_NAMES = ("xs", "sm", "md", "lg", "xl", "2xl", "3xl")
 RADIUS_PROFILES = (
@@ -134,12 +118,7 @@ def theme_colors(rng, lightness, hue, lift, accent, *, toward, max_chroma):
     }
 
 
-def design_system(rng, radii):
-    if rng.random() < 0.05:
-        heading = body = rng.choice(SHARED_FONTS)
-    else:
-        body = rng.choice(BODY_FONTS)
-        heading = rng.choice([family for family in HEADING_FONTS if family != body])
+def design_system(rng, radii, fonts):
     primary, accent = brand_colors(rng)
     lightness, chroma, hue = primary
     primary_luminance = luminance((round(lightness, 5), round(chroma, 5), round(hue, 3)))
@@ -148,7 +127,7 @@ def design_system(rng, radii):
     )
     neutral_hue = rng.uniform(0, 360)
     return {
-        "fonts": {"heading": heading, "body": body, "mono": rng.choice(MONO_FONTS)},
+        "fonts": fonts,
         "colors": {
             "primary": oklch(primary),
             "on-primary": oklch(on_primary),
@@ -168,10 +147,17 @@ def design_system(rng, radii):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=int, help="reproduce a set of three starters")
+    parser.add_argument("--seed", type=int, help="reproduce starters with the same eligible font catalog")
     rng = random.Random(parser.parse_args().seed)
+    try:
+        pools = load_font_pools()
+    except (URLError, TimeoutError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f"Could not load Google Fonts catalog and weekly Analytics: {error}\n")
     profiles = rng.sample(RADIUS_PROFILES, 3)
-    print(json.dumps([design_system(rng, radii) for radii in profiles], indent=2))
+    font_options = select_fonts(random.Random(rng.getrandbits(64)), pools)
+    print(json.dumps([
+        design_system(rng, radii, fonts) for radii, fonts in zip(profiles, font_options)
+    ], indent=2))
 
 
 if __name__ == "__main__":

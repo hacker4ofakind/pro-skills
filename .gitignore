@@ -3,3 +3,4 @@
 .pro-skills/
 .DS_Store
 node_modules/
+skills/de-ui-slop/scripts/__pycache__/
