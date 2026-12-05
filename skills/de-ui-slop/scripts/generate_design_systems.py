@@ -10,7 +10,7 @@ HEADING_FONTS = (
     "Archivo", "Asul", "Barlow Condensed", "Bricolage Grotesque",
     "Chivo", "Cormorant Garamond", "DM Sans", "DM Serif Text", "Fahkwang",
     "Gloock", "Manrope", "Montagu Slab", "News Cycle", "Playfair Display",
-    "Space Grotesk", "Unbounded",
+    "Unbounded",
 )
 
 BODY_FONTS = (
