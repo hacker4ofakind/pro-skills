@@ -1,0 +1,48 @@
+---
+name: de-ui-slop
+description: Prevent or remove recognizable AI-generated UI patterns when building, redesigning, or reviewing websites, landing pages, dashboards, app screens, and components. Use for visual hierarchy, layout, styling, visible UI copy, responsive behavior, and interaction polish.
+---
+
+# De-UI-slop
+
+Apply this skill to the interface in scope. Use the brief and the project's existing design system and conventions. Treat the recurring patterns below as signs to investigate when their use is incidental, repetitive, or unrelated to the product. Follow explicit user requirements.
+
+## Layout and hierarchy
+
+- Remove filler before or after a heading. This includes redundant eyebrows, labels, chips, decorative horizontal rules centered before the heading, and descriptions that repeat what the heading or control already makes clear. Keep semantic heading levels in order.
+- Avoid pages assembled out of boxed sections, rows of interchangeable tiles, and bordered boxes inside bordered boxes. Use spacing, headings, lists, and rows to show relationships. Reserve a distinct container for content that needs one.
+- Avoid identical section rhythm, interchangeable compositions, and inconsistent alignment or padding among peers. Make groups visible through proximity and give the main task or message the strongest emphasis.
+
+## Surfaces, type, and icons
+
+- Watch for stock gradient palettes, cream with serif and terracotta by default, neon-on-black chosen to look premium, gradient or shimmering text, ornamental grid backgrounds, blurred blobs, spotlights, glows, and glass over flat fills. Each treatment needs a reason tied to the interface. Check accent saturation, repeated pills, oversized radii, and deep shadows stacked with borders.
+- Keep one-sided borders off cards, callouts, and other enclosed surfaces. Use ordinary separators between rows or sections when they clarify structure.
+- Watch for widely tracked uppercase labels, monospace used as a technical costume, cramped or tiny body text, inconsistent number formats, and too many type sizes or weights competing for attention.
+- Use the project's icon library. Drop Unicode or emoji stand-ins, scattered sparkles, identical icon tiles above every feature, decorative status dots, and arrows on every button or link. Reserve badges for status and use them sparingly.
+
+## Actions and states
+
+- Keep actions and destinations real. Avoid placeholder controls, hover effects on inert content, and hover effects that change more than two things. Avoid jumps that move a control while the user is reading or aiming at it.
+- Use skeletons for loading data and spinners for running actions. Distinguish first use, filtered-empty, and failure states. Give an actionable next step when one exists.
+- Give controls meaningful labels, preserve visible keyboard focus, and make selected, error, and status states recognizable without relying on color alone.
+- Check rendered colors in each shipped theme and relevant state against [WCAG 2.2 AA text contrast](https://www.w3.org/TR/WCAG22/#contrast-minimum) and [non-text contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). Use at least 4.5:1 for normal text and 3:1 for large text and relevant controls and graphical information.
+- Keep core journeys usable on phones. A feature that genuinely requires desktop can show “Open on desktop to use this feature.”
+- Look at the changed screen at narrow and wide sizes with realistic content and relevant states.
+
+## Visible UI copy
+
+- Remove filler claims, vague hype, chatbot residue, and text that could describe any product. Use supported facts. Avoid made-up social proof, metrics, and details presented as real.
+- Avoid em dashes and middle dots as separators in authored UI copy. Drop canned contrast slogans, including the “it's not just X, it's Y” and “stop X-ing, start Y-ing” patterns.
+- Use “quiet,” “real,” “actual,” and “actually” only when they carry meaning. Avoid closing lines, calls to action, and notes made of two or three short fragments of two to four words each. Avoid the formula “Do X once. Then one Y does Z.”
+
+## References
+
+- Read [visual design](references/visual-design.md) when choosing or changing composition, typography, palette, or depth.
+- Read [app screens](references/app-screens.md) for product UI, dashboards, or data-heavy screens.
+- Read [landing pages](references/landing-pages.md) for marketing pages.
+- Read [mobile](references/mobile.md) for phone and touch behavior.
+- Read [motion](references/motion.md) when adding, modifying, or reviewing animation.
+
+## New design systems
+
+When a new interface needs a visual system and the brief leaves it open, offer three starting token sets from `python "<skill-dir>/scripts/generate_design_systems.py"`. Use `--seed` with an integer to reproduce a set of options. The script prints JSON with Google Fonts family names, OKLCH colors, and CSS radius values.

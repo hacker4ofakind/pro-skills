@@ -13,6 +13,7 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 | `executing-plans` | You have a written spec and plan ready to hand to a fresh orchestrator session. It runs implementation, clean-context verification, fixes, and PR review in separate sessions. |
 | `session-handoff` | You want a pasteable prompt for a fresh session or orchestrator. Sizes the handoff to the work left and explains how to resume, including how to check work still in flight. |
 | `eval-skill` | You want to see whether a skill changes agent behavior on a realistic task. Runs a matched comparison and scores the results against observable criteria. |
+| `de-ui-slop` | You want to avoid recognizable AI-generated UI patterns or generate three starting design systems. |
 
 The reviewers used by `stress-testing-plans` live in [`agents/`](agents).
 
