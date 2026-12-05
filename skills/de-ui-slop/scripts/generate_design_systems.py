@@ -155,7 +155,7 @@ def design_system(rng, radii):
             "accent": oklch(accent),
             "light": theme_colors(
                 rng, rng.uniform(0.93, 0.965), neutral_hue, rng.uniform(0.018, 0.03), accent,
-                toward=0, max_chroma=0.020,
+                toward=0, max_chroma=0.018,
             ),
             "dark": theme_colors(
                 rng, rng.uniform(0.15, 0.23), neutral_hue, rng.uniform(0.03, 0.06), accent,

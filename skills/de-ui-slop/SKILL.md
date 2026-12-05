@@ -12,7 +12,8 @@ Apply this skill to the interface in scope. Use the brief and the project's exis
 - Remove filler before or after a heading. This includes redundant eyebrows, labels, chips, decorative horizontal rules centered before the heading, and descriptions that repeat what the heading or control already makes clear. Keep semantic heading levels in order.
 - Avoid defaulting to bento grids, boxed sections, or rows of interchangeable tiles. Use spacing, headings, and alignment to show relationships. Reserve a distinct container for content that needs one.
 - Avoid nesting cards when a simpler grouping works. Inspect each layer on its own. An outer panel and individual item cards can both serve a purpose while a framed wrapper around the items is redundant. Drop that middle frame and keep the layout.
-- Use horizontal dividers sparingly. Prefer spacing and alignment for simple lists, and use a table when readers need to scan or compare multiple fields across rows. When dividers are the best fit for a list, place them only between rows. Leave the top and bottom edges clear.
+- Use spacing, alignment, and headings to separate sections within a card. Omit horizontal dividers between those sections.
+- Start simple lists with spacing and alignment. Use a table when readers need to scan or compare multiple fields across rows. Add horizontal dividers to a simple list only when rows are hard to distinguish through spacing and alignment. Place them between rows and leave the top and bottom edges clear.
 - Avoid identical section rhythm, interchangeable compositions, and inconsistent alignment or padding among peers. Make groups visible through proximity and give the main task or message the strongest emphasis.
 
 ## Surfaces, type, and icons
@@ -25,6 +26,7 @@ Apply this skill to the interface in scope. Use the brief and the project's exis
 ## Actions and states
 
 - Keep actions and destinations real. Avoid placeholder controls, hover effects on inert content, and hover effects that change more than two things. Avoid jumps that move a control while the user is reading or aiming at it.
+- Keep links recognizable at rest. For hover feedback, change the link color or animate an existing icon. Keep any underline consistent across rest and hover.
 - Use skeletons for loading data and spinners for running actions. Distinguish first use, filtered-empty, and failure states. Give an actionable next step when one exists.
 - Give controls meaningful labels, preserve visible keyboard focus, and make selected, error, and status states recognizable without relying on color alone.
 - Check rendered colors in each shipped theme and relevant state against [WCAG 2.2 AA text contrast](https://www.w3.org/TR/WCAG22/#contrast-minimum) and [non-text contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). Use at least 4.5:1 for normal text and 3:1 for large text and relevant controls and graphical information.
