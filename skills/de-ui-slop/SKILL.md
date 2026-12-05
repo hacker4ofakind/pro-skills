@@ -13,7 +13,7 @@ Apply this skill to the interface in scope. Use the brief and the project's exis
 - Avoid defaulting to bento grids, boxed sections, or rows of interchangeable tiles. Use spacing, headings, and alignment to show relationships. Reserve a distinct container for content that needs one.
 - Avoid nesting cards when a simpler grouping works. Inspect each layer on its own. An outer panel and individual item cards can both serve a purpose while a framed wrapper around the items is redundant. Drop that middle frame and keep the layout.
 - Use spacing, alignment, and headings to separate sections within a card. Omit horizontal dividers between those sections.
-- Start simple lists with spacing and alignment. Use a table when readers need to scan or compare multiple fields across rows. Add horizontal dividers to a simple list only when rows are hard to distinguish through spacing and alignment. Place them between rows and leave the top and bottom edges clear.
+- Use spacing and alignment for simple lists and label-value rows such as technical specifications. Leave those rows unruled when they already scan clearly. Use a table for comparing multiple fields across items. Add dividers only between rows that are otherwise hard to track, and leave the top and bottom edges clear.
 - Avoid identical section rhythm, interchangeable compositions, and inconsistent alignment or padding among peers. Make groups visible through proximity and give the main task or message the strongest emphasis.
 
 ## Surfaces, type, and icons
@@ -26,12 +26,12 @@ Apply this skill to the interface in scope. Use the brief and the project's exis
 ## Actions and states
 
 - Keep actions and destinations real. Avoid placeholder controls, hover effects on inert content, and hover effects that change more than two things. Avoid jumps that move a control while the user is reading or aiming at it.
-- Keep links recognizable at rest. For hover feedback, change the link color or animate an existing icon. Keep any underline consistent across rest and hover.
+- Keep links recognizable at rest. Never add, reveal, or draw an underline on link hover, including on an anchor styled as a button. Change the link color or animate an existing icon. Keep any persistent inline text underline and visible keyboard focus.
 - Use skeletons for loading data and spinners for running actions. Distinguish first use, filtered-empty, and failure states. Give an actionable next step when one exists.
 - Give controls meaningful labels, preserve visible keyboard focus, and make selected, error, and status states recognizable without relying on color alone.
 - Check rendered colors in each shipped theme and relevant state against [WCAG 2.2 AA text contrast](https://www.w3.org/TR/WCAG22/#contrast-minimum) and [non-text contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). Use at least 4.5:1 for normal text and 3:1 for large text and relevant controls and graphical information.
 - Keep core journeys usable on phones. A feature that genuinely requires desktop can show “Open on desktop to use this feature.”
-- Look at the changed screen at narrow and wide sizes with realistic content and relevant states.
+- Look at the changed screen at narrow and wide sizes with realistic content and relevant states. Hover a representative link and check lists and spec rows for redundant rules.
 
 ## Visible UI copy
 
