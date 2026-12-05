@@ -116,8 +116,8 @@ def brand_colors(rng):
             return (lightness, chroma, hue), (accent_lightness, accent_chroma, accent_hue)
 
 
-def theme_colors(rng, lightness, hue, lift, accent, *, toward):
-    chroma = min(rng.uniform(0.003, 0.025), 0.75 * gamut_chroma(lightness, hue))
+def theme_colors(rng, lightness, hue, lift, accent, *, toward, max_chroma):
+    chroma = min(rng.uniform(0.003, max_chroma), 0.75 * gamut_chroma(lightness, hue))
     surface_lightness = lightness + lift
     surface_chroma = min(
         chroma * rng.uniform(0.75, 1.15),
@@ -154,10 +154,12 @@ def design_system(rng, radii):
             "on-primary": oklch(on_primary),
             "accent": oklch(accent),
             "light": theme_colors(
-                rng, rng.uniform(0.93, 0.965), neutral_hue, rng.uniform(0.018, 0.03), accent, toward=0
+                rng, rng.uniform(0.93, 0.965), neutral_hue, rng.uniform(0.018, 0.03), accent,
+                toward=0, max_chroma=0.020,
             ),
             "dark": theme_colors(
-                rng, rng.uniform(0.15, 0.23), neutral_hue, rng.uniform(0.03, 0.06), accent, toward=1
+                rng, rng.uniform(0.15, 0.23), neutral_hue, rng.uniform(0.03, 0.06), accent,
+                toward=1, max_chroma=0.025,
             ),
         },
         "radii": {name: f"{radius}px" for name, radius in zip(RADIUS_NAMES, radii)},
