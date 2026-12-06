@@ -37,14 +37,16 @@ Use the applicable workflow and project guidance, including project memory and `
 
 Before committing a standalone change or finalizing a larger workflow, review the final implementation diff and inspect the relevant material in each category below. Update anything the change makes inaccurate or incomplete. Apply this check to fixes and tweaks as well as features.
 
+Syncing means making the edit, not noticing that one is needed. Finding affected material and listing it as "not updated" or "would need updating" in the report is a failure to do the work. Do the update yourself, with the tools you have, before reporting. Only when an update is truly impossible (the tool or access is missing, or the user must decide something) leave it, say why, and say exactly what remains.
+
 - README files and relevant material under `docs/`.
-- Applicable `AGENTS.md` and `CLAUDE.md`. Follow references to the file that owns the guidance and check that the references still resolve.
+- Applicable `AGENTS.md` and `CLAUDE.md`. These are a directory to the project: where the essential parts are and how they interlink, plus the commands, conventions and gotchas that code reading will not reveal. Do not record individual features, components, routes or fixes there, since reading the code finds those. Edit them only when the change alters that map (a new area, a moved or renamed part, a changed command or convention) or makes a statement in them wrong, and then keep the edit to the corrected statement. Follow references to the file that owns the guidance and check that the references still resolve.
 - Project memory and its index. Apply the Memory rules above to stale facts, superseded decisions, completed work, and durable new facts. Handle local memory through the harness's normal permissions.
 - Examples, sample configuration, API and CLI references, migration and deployment instructions, and release notes the project maintains.
 - Marketing pages.
-- Screenshots, diagrams, and retained design artifacts used as references, including Claude Design, Clots Clapboards, and HTML mockups. Update affected artifacts or mark them superseded.
+- Screenshots, diagrams, and retained design artifacts used as references, including Claude Design, Clots Clapboards, and HTML mockups. Every new or changed user-facing screen or control belongs in them, so update the artifact to show it. This is required for small UI changes too, and project instructions that name an artifact (a design canvas, a design system) are the list of what to update. Mark an artifact superseded only when it cannot be updated.
 
-Include affected tracked updates in the implementation commit for a standalone change or in the docs commit when the workflow calls for one. In the completion report, briefly name what changed or state that the check found no affected material. Flag affected material you could not verify or update.
+Include affected tracked updates in the implementation commit for a standalone change or in the docs commit when the workflow calls for one. In the completion report, briefly name what changed in each category or state that the check found no affected material.
 
 ## Test sync
 
