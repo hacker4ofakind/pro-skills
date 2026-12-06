@@ -46,6 +46,15 @@ Before committing a standalone change or finalizing a larger workflow, review th
 
 Include affected tracked updates in the implementation commit for a standalone change or in the docs commit when the workflow calls for one. In the completion report, briefly name what changed or state that the check found no affected material. Flag affected material you could not verify or update.
 
+## Test sync
+
+Whenever a change adds, changes, or removes behavior, including in fixes and tweaks, review the final implementation diff and check every affected test suite. Update tests in the same change so their assertions, fixtures, and snapshots match the current behavior. Replace or remove assertions for superseded behavior while preserving coverage of supported behavior.
+
+- **New features.** Add tests that fully cover the new behavior, including supported paths, relevant edge cases, and failure cases.
+- **Existing features.** Update every affected test to assert the current behavior and add regression tests for changed behavior that existing tests do not cover.
+
+Before committing a standalone change or finalizing a larger workflow, run the affected test suites and fix any failures caused by the change. In the completion report, summarize the coverage added or updated, the checks run, and anything you could not verify.
+
 ## Implementation
 
 - Use the smallest scratch prototype that answers the open question. Carry its approved behavior and design into production using the project's existing components, conventions, and the idioms of its installed stack. Inspect nearby code and project guidance before choosing an implementation. Prefer shared components and framework primitives over recreating their behavior locally.

@@ -6,7 +6,7 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 
 | Skill | Use it when |
 | --- | --- |
-| `working-standards` | Shared rules for delegation, checkouts, dependency updates, memory cleanup, and idiomatic production code. |
+| `working-standards` | Shared rules for delegation, checkouts, dependency updates, memory cleanup, documentation and test sync, and idiomatic production code. |
 | `brainstorming` | Before creative work: new features, components, or behavior changes. Explores intent and design, with optional scratch prototypes for open decisions. Skipped for small fixes when you say to work directly on master/main. |
 | `writing-plans` | You have a spec for a multi-step task. Produces a decision-focused plan with a manual verification checklist. |
 | `stress-testing-plans` | After a plan is saved. Independent reviewers check the spec and plan for design, edge cases, maintainability, scale, security, and UI/UX (only when there is a GUI). |
