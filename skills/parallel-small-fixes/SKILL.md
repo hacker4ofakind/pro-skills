@@ -9,7 +9,7 @@ Load `pro-skills:working-standards` and name it in each separate session's brief
 
 Trigger: the user says "These are small things I want you to handle in parallel" and then lists minor fixes (usually UX bugs), each with a model, effort level, review setting and merge setting.
 
-You are the **orchestrator** for this session. Your only jobs are to start the sub-sessions and then merge or hold their PRs.
+You are the **orchestrator** for this session. Start the sub-sessions, merge or hold their PRs, and handle cleanup for merged fixes.
 
 ## Per fix
 
@@ -18,8 +18,7 @@ You are the **orchestrator** for this session. Your only jobs are to start the s
 3. **Review:** if the user said to use a CodeRabbit-Plus round for that fix, the sub-session runs **one** round itself using the CodeRabbit-Plus PR reviews section in `pro-skills:working-standards`. If they didn't, it runs none. This overrides any saved memory saying two rounds are needed.
 4. The sub-session only reports back to you once everything it needed to do is finished (fix, PR, review round if requested).
 5. **Merge:** if the user said you may merge that fix, merge the PR when the sub-session reports back. If they didn't, or said they need to verify it in their browser, **hold off** and leave the PR open for them to review.
-
-6. **Clean up:** once a fix's PR is merged (by you, or later by the user), first archive the sub-session that used the worktree (`archive_session`); a finished session still holds its folder open on Windows, so removing the worktree before archiving fails with "Permission denied" / "being used by another process". Then remove its worktree and delete its local branch (`git worktree remove <path>`, then `git branch -D <branch>`; `-D` because squash merges leave the branch looking unmerged). Only touch the worktrees and branches of sessions you started for these fixes. Leave PRs that are still held open alone.
+6. **Clean up.** For each fix whose PR has merged, the orchestrator follows **Worktree cleanup** in `pro-skills:working-standards`. Archive the fix's sub-session if it still holds the worktree open. Only clean up worktrees and task branches from sessions you started for these fixes.
 
 ## Notes
 

@@ -1,6 +1,6 @@
 ---
 name: working-standards
-description: Apply shared standards when planning or implementing software, running CodeRabbit-Plus PR reviews, changing dependencies, maintaining agent memory, or deciding whether to delegate work or isolate a checkout.
+description: Apply shared standards when planning or implementing software, running CodeRabbit-Plus PR reviews, changing dependencies, maintaining agent memory, delegating work, or creating or cleaning up a worktree.
 ---
 
 # Working Standards
@@ -9,6 +9,12 @@ description: Apply shared standards when planning or implementing software, runn
 
 - Only spawn subagents for an approved `pro-skills:stress-testing-plans` review or when the user explicitly permits subagents. Full sessions give the user a prompt box and control over model, effort, and permissions. Use the current session for ordinary work, including searches and self-review. If a workflow calls for a full session, keep it a full session even if launching it is blocked.
 - Work in the current checkout by default, including when it is already a linked worktree. Naming a branch alone gives no instruction to create a worktree. Use a separate checkout when the user, project instructions, or an agreed workflow calls for isolation.
+
+### Worktree cleanup
+
+- If you work in a linked worktree, you must clean it up once its changes are merged into the branch the task started from. Verify the merge and check for local changes, untracked files, or commits the merge did not include. If another task still uses the worktree or it contains work to preserve, leave it in place and report what blocks cleanup.
+- Run `git worktree remove <path>` without force from another checkout of the same repository. After removal, delete the local task branch if it was created for this work and is no longer needed. Prefer `git branch -d <branch>`. If a squash or rebase merge makes Git reject `-d`, use `-D` only after confirming the merge included everything on that branch.
+- A session can keep its worktree directory open even after it finishes, especially on Windows. If cleanup requires the user to archive your session, ask them to archive it and paste a short cleanup prompt into a new session outside that worktree. Fill in the actual values in this prompt. “In `<repository checkout>`, load `pro-skills:working-standards` and finish cleaning up worktree `<absolute path>` and its local task branch `<branch>`. Verify that `<merged PR or revision>` landed in `<starting branch>` and that no local work would be lost.”
 
 ## Dependencies
 
