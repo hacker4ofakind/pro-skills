@@ -9,7 +9,7 @@ Reviewers guess at an implementation that doesn't exist yet. For each finding:
 - **Check the claim.** If it says the codebase lacks X, look. If it says the plan implies Y, reread the plan. If it cites how a library or production system behaves and the finding hinges on it, confirm it (docs lookup, not memory).
 - **Check the likelihood.** Would a competent executor following this plan plausibly ship this? Drop the "every possible mistake at once" scenarios. Keep rare but catastrophic ones.
 - **Check it isn't already covered** by the plan, the spec, an existing gotcha, or something in the codebase a reviewer missed.
-- **Merge duplicates.** Lenses overlap (bot protection shows up in both scale and security; double-submit in edge cases and UX). Keep one entry, credit both lenses.
+- **Merge duplicates.** Keep one entry for the same underlying failure and credit all reviewers who found it. Keep distinct failures when they require distinct fixes. For example, a second charge and a misleading payment status each require their own fix.
 
 Discard what fails. Keep a count per lens for the summary.
 
@@ -35,7 +35,8 @@ Keep it scannable. Use this shape:
 ```markdown
 ## Plan review: [plan name]
 
-Ran: design, edge cases, maintainability, scale, security[ (fallback: Opus 4.8)], UI/UX[ / skipped: no GUI]
+Ran: design and maintainability, correctness and reliability[, security][, UI/UX]
+Specialists skipped or unavailable: [reviewer and reason, or none]
 Kept N of M findings (dropped: X duplicates, Y not plausible, Z already covered)
 
 ### Applied to the plan (N)

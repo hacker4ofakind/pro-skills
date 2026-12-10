@@ -2,6 +2,10 @@
 
 - Align related elements and give nearby items a stronger relationship than items across groups. Follow existing spacing, type, and radius scales. Try real headlines, long labels, and densely populated content when checking wrapping and hierarchy.
 - Give primary and accent colors consistent roles. If the focal element is hard to spot, look at the screen in grayscale to see whether lightness and weight are doing enough. Use surface steps or a clear elevation cue where depth helps.
+- **The same status changes meaning across screens or disappears in dark mode.** Check actual state tokens for errors, warnings, success and selection in every shipped theme. Pair color with a label, icon or shape that communicates the same state.
+- **Rounded buttons look off-center despite equal padding.** Compare label-only and icon-and-label variants at actual sizes. Check visual centering, icon stroke weight beside text, and button consistency in the shared component.
+- **A nested corner has the same radius as its outer frame and pinches the gap.** Check that the inset and corner curves read as one shape. Use an inner radius consistent with the outer curve and padding.
+- **A changing count makes the row or label jump.** Use tabular numerals where values need to line up or stay steady while changing.
 - Use 60/25/15 as a rough guide to visual weight. Backgrounds and surfaces take roughly 60%, primary takes roughly 25%, and accent takes roughly 15%. Give primary a larger share when the hierarchy benefits. Judge the rendered composition by eye.
 - In the generated systems, `on-primary` is whichever of black and white gives higher contrast on the primary fill. Use the theme's `accent-strong` when a chart mark, icon, or other non-text graphic needs at least 3:1 against the background or surface. Use labels, patterns, or marker shapes when readers need to distinguish series without color.
 - Use the theme's generated `border` where a boundary must remain visible against the background and surface. The two base fills can stay subtle when a separate boundary identifies the control or region.

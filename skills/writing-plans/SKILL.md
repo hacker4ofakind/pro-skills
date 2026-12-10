@@ -150,7 +150,7 @@ For the first stage of a project started with `pro-skills:starting-projects`, fo
 
 For other plans, offer the optional review after saving when it would help and the user has left the decision open:
 
-**"Plan saved to `.pro-skills/plans/<filename>.md`. Before executing, I recommend a multi-faceted review: independent reviewers check the spec and plan for design choices, edge cases, maintainability, scale, security[, and UI/UX]. Gotchas they find get added to the plan, and anything that changes scope or a design choice comes back to you. It runs several subagents, so it takes a while and costs more tokens. Want me to run it?"**
+**"Plan saved to `.pro-skills/plans/<filename>.md`. Before executing, I recommend a review by fresh subagents. Two reviewers check design and maintainability plus correctness and reliability. Security and UI/UX join when the plan changes trust boundaries or graphical flows. Confirmed gotchas go into the plan, and choices about scope or design come back to you. Want me to run it?"**
 
 If accepted, use `pro-skills:stress-testing-plans` and return here when the review is complete. If the review is skipped, go straight to the handoff.
 

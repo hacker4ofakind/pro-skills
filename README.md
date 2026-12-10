@@ -10,13 +10,13 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 | `starting-projects` | You are starting a software project. Guides architecture decisions, day-one CI, graphical mockups, a staged v1 spec, and review of the first implementation plan. |
 | `brainstorming` | Before creative work: new features, components, or behavior changes. Explores intent and design, with optional scratch prototypes for open decisions. Skipped for small fixes when you say to work directly on master/main. |
 | `writing-plans` | You have a spec for a multi-step task. Produces a decision-focused plan with a manual verification checklist. |
-| `stress-testing-plans` | After a plan is saved. Independent reviewers check the spec and plan for design, edge cases, maintainability, scale, security, and UI/UX (only when there is a GUI). |
+| `stress-testing-plans` | After a plan is saved. Two fresh reviewers check design and maintainability plus correctness and reliability. Security joins for trust-boundary changes and UI/UX joins for graphical changes. |
 | `executing-plans` | You have a written spec and plan ready to hand to a fresh orchestrator session. It runs implementation, clean-context verification, fixes, and PR review in separate sessions. |
 | `session-handoff` | You want a pasteable prompt for a fresh session or orchestrator. Sizes the handoff to the work left and explains how to resume, including how to check work still in flight. |
 | `eval-skill` | You want to see whether a skill changes agent behavior on a realistic task. Runs a matched comparison and scores the results against observable criteria. |
 | `de-ui-slop` | You want to avoid recognizable AI-generated UI patterns or generate three starting design systems. |
 
-The reviewers used by `stress-testing-plans` live in [`agents/`](agents).
+The reviewers used by `stress-testing-plans` live in [`agents/`](agents). For plans with a graphical interface, the UI/UX reviewer reads [`de-ui-slop`](skills/de-ui-slop/SKILL.md) and its relevant references.
 
 Pro Skills workflows that use these standards reference `working-standards` directly. To apply them to other work without repeating the rules in prompts, add the following line to `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex. Use your user-level instructions to cover all projects or your project instructions to cover one.
 
