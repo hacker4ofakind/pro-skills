@@ -36,7 +36,7 @@ The executor must be able to read the whole plan in **one** Read. Aim for roughl
 
 ## Scope Check
 
-If the spec covers multiple independent subsystems, it should have been broken into stage specs during brainstorming. If it wasn't, suggest one plan per stage. Each plan should produce working, testable software on its own.
+If the spec covers multiple independent subsystems, plan one stage at a time. When `pro-skills:starting-projects` produced a consolidated v1 spec, reference the relevant stage heading and apply the project-wide requirements from that same spec. Each plan should produce working, testable software on its own.
 
 ## What Code Belongs in a Plan
 
@@ -63,7 +63,7 @@ Do not commit after every task. Commit once, at the end, when everything is impl
 > **Execution workflow** — Use `pro-skills:executing-plans` for session roles, manual verification, and recording deviations. The executor implements the tasks with TDD and tracks them with the checkboxes.
 
 **Goal:** [One sentence]
-**Specs:** [Path to this stage's spec; path to parent spec if multi-stage]
+**Specs:** [Spec path and stage heading, or paths to the separate stage and parent specs]
 **Architecture:** [2–4 sentences on the approach]
 **Tech Stack:** [Key technologies/libraries]
 
@@ -136,17 +136,19 @@ A plan with little code still has to be precise. Plan failures: "TBD"/"TODO"; "h
 
 After writing the plan, check it against the spec yourself.
 
-1. **Spec coverage:** every spec requirement maps to a task. Add tasks for gaps.
+1. **Spec coverage:** every applicable project-wide requirement and every requirement for this stage maps to a task. Add tasks for gaps.
 2. **Interface consistency:** names and types in "Consumes" match the earlier "Produces".
 3. **Vagueness scan:** fix anything under No Vagueness.
 4. **Over-specification scan:** delete any code the executor would write the same way unprompted. Check the size budget.
-5. **Checklist coverage:** every user-facing behaviour and failure path in the spec has a Manual Verification item, and every item has exact steps and an exact expected result.
+5. **Checklist coverage:** every user-facing behaviour and failure path in scope for the plan has a Manual Verification item, and every item has exact steps and an exact expected result.
 
 Fix inline and move on.
 
 ## Execution Handoff
 
-After saving the plan, offer the optional review when it would help and the user has left the decision open:
+For the first stage of a project started with `pro-skills:starting-projects`, follow its required review of the v1 spec and stage 1 plan before giving the handoff below.
+
+For other plans, offer the optional review after saving when it would help and the user has left the decision open:
 
 **"Plan saved to `.pro-skills/plans/<filename>.md`. Before executing, I recommend a multi-faceted review: independent reviewers check the spec and plan for design choices, edge cases, maintainability, scale, security[, and UI/UX]. Gotchas they find get added to the plan, and anything that changes scope or a design choice comes back to you. It runs several subagents, so it takes a while and costs more tokens. Want me to run it?"**
 

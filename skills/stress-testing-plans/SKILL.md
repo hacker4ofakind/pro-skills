@@ -21,7 +21,7 @@ writing-plans offers this at handoff as optional and recommended. Run it only af
 
 ## Step 1: Gather Inputs
 
-- **Spec path(s)**: this stage's spec, plus the parent spec if multi-stage.
+- **Spec path(s)**: the consolidated v1 spec and relevant stage heading if using `pro-skills:starting-projects`, or this stage's spec plus the parent spec if separate.
 - **Plan path**.
 - **Project root** (reviewers read the existing code to ground findings).
 - **Review directory**: `<your scratchpad directory>/plan-review-<plan-name>/` if your environment gives you a scratchpad, else `<system temp dir>/plan-review-<plan-name>-<YYYYMMDD-HHMM>/`. Absolute path. Never inside the project.

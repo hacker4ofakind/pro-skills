@@ -7,6 +7,8 @@ description: "Recommended before creative work - creating features, building com
 
 Load `pro-skills:working-standards` before starting.
 
+When brainstorming a new software project, load `pro-skills:starting-projects` if it is not already loaded. Follow its project-specific rules for the architecture discussion, required graphical mockups, the consolidated v1 spec, and planning and reviewing the first stage.
+
 ## Small Changes: No Spec or Plan
 
 When your human partner tells you to work directly on master/main (whichever the repo uses) for a fix or small change, do not write a spec or a plan, and do not update existing ones. Specs and plans are only for new features, or when they explicitly invoke this skill. The same applies to a change that is plainly a fix or tweak. It overrides the habit of keeping `.pro-skills/` specs and plans in step with the build for such changes. A new feature, a stage, or an explicit brainstorming request still gets the full pipeline.
