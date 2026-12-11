@@ -27,6 +27,14 @@ Set up CI in the remote repository regardless of its visibility or plan. Put the
 - For a **private repo on GitHub Free**, run the same checks locally before pushing code, fix failures, and rerun until they pass to conserve the hosted allowance. Keep remote CI enabled. Document this pre-push routine in the project's instructions so it carries forward to later stages.
 - For a **public GitHub repo or a private repo covered by an eligible paid GitHub plan** held by the user or owning organization, protect the default branch. Require pull requests and passing checks, including end-to-end, before merging. Verify the protection once the required check names are available.
 
+## Set Up Turborepo in Stage 1
+
+If the v1 architecture has more than one app component, set up a working Turborepo monorepo with CI in the first code commit. Put each component under `apps/`, such as `apps/web` for the frontend and `apps/backend` for the API, database schema, and migrations. Put shared libraries and configuration under `packages/` as needed.
+
+- Use npm workspaces or an equivalent supported workspace manager. Pin the package manager at the root, commit one root lockfile, and declare workspace dependencies in each package's manifest.
+- Configure the root `turbo.json` with task dependencies and the actual build outputs for each app and package. Include any build-affecting files and environment variables in the cache inputs. Disable caching for tasks with side effects, such as applying database migrations.
+- Run the same Turbo build and check tasks locally and in CI. Reuse build artifacts across CI runs with a persisted or remote cache. Include cache verification in the Stage 1 acceptance criteria. Confirm that an unchanged build restores its outputs and a changed build input invalidates the affected task.
+
 ## Approve the Design and Write the v1 Spec
 
 For a graphical frontend, create scratch mockups before writing the spec. Use `pro-skills:de-ui-slop` and the tool for the current harness:
