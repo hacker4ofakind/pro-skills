@@ -7,7 +7,7 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 | Skill | Use it when |
 | --- | --- |
 | `working-standards` | Shared rules for delegation, checkout setup and cleanup, dependency updates, memory cleanup, documentation and test sync, and idiomatic production code. |
-| `starting-projects` | You are starting a software project. Guides architecture decisions, day-one CI and Turborepo for multi-component apps, graphical mockups, a staged v1 spec, and review of the first implementation plan. |
+| `starting-projects` | You are starting a software project. Guides architecture decisions, initial project docs, day-one CI and Turborepo for multi-component apps, graphical mockups, a staged v1 spec, and review of the first implementation plan. |
 | `brainstorming` | Before creative work: new features, components, or behavior changes. Explores intent and design, with optional scratch prototypes for open decisions. Skipped for small fixes when you say to work directly on master/main. |
 | `writing-plans` | You have a spec for a multi-step task. Produces a decision-focused plan with a manual verification checklist. |
 | `stress-testing-plans` | After a plan is saved. Two fresh reviewers check design and maintainability plus correctness and reliability. Security joins for trust-boundary changes and UI/UX joins for graphical changes. |

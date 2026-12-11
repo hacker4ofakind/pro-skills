@@ -5,7 +5,7 @@ description: Use when starting a new software project and choosing its initial a
 
 # Starting Projects
 
-Use the most capable planning model available. Load `pro-skills:brainstorming` and `pro-skills:working-standards` if they are not already loaded. Follow brainstorming for the design discussion, with the project-specific requirements below for architecture, mockups, the spec, and the handoff.
+Use the most capable planning model available. Load `pro-skills:brainstorming` and `pro-skills:working-standards` if they are not already loaded. Follow brainstorming for the design discussion and apply the project-specific requirements below.
 
 ## Evaluate the Architecture
 
@@ -20,12 +20,12 @@ Use the most capable planning model available. Load `pro-skills:brainstorming` a
 
 ## Put CI in Stage 1
 
-Set up CI in the remote repository regardless of its visibility or plan. Put the workflows and runnable checks in place with the first code commit. The first stage must include a working end-to-end smoke test through the project's normal entry point. Record the CI policy, check commands, and feature coverage requirement in the project's instructions for later stages and versions.
+Set up CI in the remote repository regardless of its visibility or plan. Put the workflows and runnable checks in place with the first code commit. The first stage must include a working end-to-end smoke test through the project's normal entry point. Document the CI policy, check commands, and feature coverage requirement in `CONTRIBUTING.md` and link to it from the agent instructions so these carry forward to later stages and versions.
 
 - Run typecheck, unit tests, lint, and a production build on code-bearing pushes and pull requests. Run end-to-end tests on pull request creation and updates, and nightly. Exercise backend services through real API calls and graphical frontends through Playwright or an equivalent. Use the normal public entry point for other project types. Add automated end-to-end coverage for every documented feature in the same change that builds it.
 - Skip test and build jobs on docs-only pushes and pull requests. Keep build inputs, tests, configuration, and CI changes eligible for checks. Where a PR check is required, have it report success on a confirmed docs-only change and fail if any required job fails, is cancelled, or unexpectedly skips. On GitHub, skipping the whole required workflow with a path filter can leave its check pending.
 - Confirm the remote's visibility and the repository owner's plan before configuring it. Treat an intent to monetize as a signal to plan for a private repo unless the user describes an open-source model, such as charging for hosting.
-- For a **private repo on GitHub Free**, run the same checks locally before pushing code, fix failures, and rerun until they pass to conserve the hosted allowance. Keep remote CI enabled. Document this pre-push routine in the project's instructions so it carries forward to later stages.
+- For a **private repo on GitHub Free**, run the same checks locally before pushing code, fix failures, and rerun until they pass to conserve the hosted allowance. Keep remote CI enabled. Document this pre-push routine with the other CI checks.
 - For a **public GitHub repo or a private repo covered by an eligible paid GitHub plan** held by the user or owning organization, protect the default branch. Require pull requests and passing checks, including end-to-end, before merging. Verify the protection once the required check names are available.
 
 ## Set Up Turborepo in Stage 1
@@ -35,6 +35,14 @@ If the v1 architecture has more than one app component, set up a working Turbore
 - Use npm workspaces or an equivalent supported workspace manager. Pin the package manager at the root, commit one root lockfile, and declare workspace dependencies in each package's manifest.
 - Configure the root `turbo.json` with task dependencies and the actual build outputs for each app and package. Include any build-affecting files and environment variables in the cache inputs. Disable caching for tasks with side effects, such as applying database migrations.
 - Run the same Turbo build and check tasks locally and in CI. Reuse build artifacts across CI runs with a persisted or remote cache. Include cache verification in the Stage 1 acceptance criteria. Confirm that an unchanged build restores its outputs and a changed build input invalidates the affected task.
+
+## Structure the Starting Docs
+
+Include the initial docs in the Stage 1 plan. Give each section a reason to exist: it should answer a reader's question or help them take their next step. Use the structure below for public projects. When the project is private, scale the polish and depth to the people who will actually use it. Create the agent instructions during setup without waiting for a separate request.
+
+- **`README.md`** helps a newcomer decide whether the project is for them and get it working. Open with a custom header containing the project name, its icon or logo, and a few badges that matter, such as supported platforms or GitHub stars. Skip the bare Markdown `# Project Title`. Explain what the project does in concrete terms, then give the shortest working quickstart with its essential prerequisites. Explain why someone would choose this project and include its motivation, background, or philosophy where they help. Put any essential implementation context after the introduction and quickstart. Link to longer user guides or `CONTRIBUTING.md` where relevant. Leave out stage histories, exhaustive feature inventories, and prose that mirrors the code and goes stale with routine changes. Use plain language, bold sparingly, use HTML where it makes the presentation clearer, and avoid en and em dashes.
+- **`CLAUDE.md` or `AGENTS.md`** gives agents a compact map of the repository directories and what they contain. Keep only durable, shared instructions that agents need in every session and cannot infer from the code or existing docs. Each session pays for this context, so omit prose copies of the implementation. Put task-specific guidance in a separate doc and link to it from the agent instructions. Keep personal preferences in local project memory. As Claude Code, create `CLAUDE.md` and an `AGENTS.md` containing exactly one line, `CLAUDE.md`. As any other agent, use `AGENTS.md` and ignore `CLAUDE.md`.
+- **`CONTRIBUTING.md`** is a lean guide for people working on the repo. Use it for rules shared by humans and agents, development setup, standard commands including how to run tests, and how maintainers want changes submitted and reviewed. Put enforceable agent workflows in repo-local skills under `.claude/skills/` or `.agents/skills/` as appropriate, and link to them from `CONTRIBUTING.md`. Keep the instructions in one place and link to them where another reader needs them.
 
 ## Approve the Design and Write the v1 Spec
 
