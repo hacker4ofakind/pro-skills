@@ -6,7 +6,7 @@ Read the spec and plan, confirm the checkout and phase, and review the plan for 
 
 ## Session settings and briefs
 
-The orchestrator alone launches and resumes sessions for the stage. In Claude Code, explicitly pass `model: claude-sonnet-5-5` and the role's effort to `start_session`:
+The orchestrator alone launches and resumes sessions for the stage. In Codex, follow the **Codex worker chats** reference in `pro-skills:working-standards`. The Codex worker default is GPT-6.1 Terra (`gpt-6.1-terra`), specified in the execution handoff so desktop tools can set it. The Claude Code worker default is `claude-sonnet-5-5`, passed to `start_session`. Use these role-specific efforts on both harnesses. Honor an explicitly requested worker model. If the default is retired or unavailable, use a current equivalent when permitted by the host and report the substitution while preserving the role's effort.
 
 | Role | Effort |
 |---|---|
@@ -15,7 +15,7 @@ The orchestrator alone launches and resumes sessions for the stage. In Claude Co
 | Verification fixer | High |
 | Review fixer or polish worker | Medium |
 
-Use the shared checkout by default. Pass `use_worktree: false` and omit `branch_name` when launching in the shared checkout. The executor sets up the stage branch and later sessions continue in the same checkout on that branch. When isolation is explicitly requested, use one isolated checkout for the stage and pass its location to every worker.
+Use the shared checkout by default. For Claude Code launches in that checkout, pass `use_worktree: false` and omit `branch_name`. The executor sets up the stage branch and later sessions continue in the same checkout on that branch. When isolation is explicitly requested, use one isolated checkout for the stage and pass its location to every worker.
 
 For each worker except the verifier, open with “Before any work, load `pro-skills:executing-plans`. You are the **<role>**.” Name the role's objective, spec and plan paths, checkout, temporary heading, handoff artifacts, and stop condition. Keep the brief short. Use [Verification](verification.md) to brief the verifier.
 

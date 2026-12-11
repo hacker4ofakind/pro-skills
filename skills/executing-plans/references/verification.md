@@ -1,10 +1,10 @@
 # Manual verification and fixes
 
-The orchestrator owns launching and resuming both sessions. This keeps launches with the session that can receive the user's approval in Claude Code auto mode. The verification fixer owns the fixes and writes the retest selection. The verifier performs the manual checks with only the context required to run them.
+The orchestrator owns launching and resuming both sessions using the [orchestration workflow](orchestration.md). The verification fixer owns the fixes and writes the retest selection. The verifier performs the manual checks with only the context required to run them.
 
 ## Brief the verifier
 
-Start a fresh session. Tell it to load `pro-skills:working-standards` and give it only the checkout or running target, setup commands and prerequisites, exact steps and expected results by check ID, and the output path. Include a way to confirm the revision or running build under test. Keep the spec, plan, diff, and implementation reasoning out of the brief. For UI checks in Claude Desktop, use its built-in browser.
+Start a fresh session. Tell it to load `pro-skills:working-standards` and give it only the checkout or running target, setup commands and prerequisites, exact steps and expected results by check ID, and the output path. Include a way to confirm the revision or running build under test. Keep the spec, plan, diff, and implementation reasoning out of the brief. For UI checks use the built-in browser in Claude Code desktop or `@Browser` in Codex desktop. On Codex CLI, use an available browser test tool that can perform the assigned checks and report any check it cannot perform.
 
 Use separate files for each round's instructions and report plus a fixer-to-orchestrator handoff, in a writable local scratch directory shared across the sessions and outside tracked changes. Use paths specific to the stage and run, and keep them available for continuations. Point the verifier only to its input and output files. Put no credentials or other secrets in these files.
 

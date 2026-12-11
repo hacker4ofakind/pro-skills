@@ -109,4 +109,4 @@ Fix any issues inline. No need to re-review — just fix and move on.
 
 ## Visual Companion
 
-Whenever something would be hard to explain in words (a website redesign, a mobile design, an app designed from scratch), prefer showing it. Either write standalone HTML files and serve them with `pnpm dlx serve`, or use something like Claude Design. Pick whichever suits the situation.
+Whenever something would be hard to explain in words (a website redesign, a mobile design, an app designed from scratch), prefer showing it. Use a served HTML mockup or a tool that suits the current harness. In Codex, preview the served mockup with `@Browser` when available. In Claude Code, Claude Design is another option.

@@ -32,14 +32,14 @@ writing-plans offers this at handoff as optional and recommended. Run it only af
 
 ## Step 2: Dispatch Applicable Reviewers at Once
 
-Send every Agent call in **one message**, all in the background. Use the plugin's agent types (clean subagents, never forks). Each gets the same dispatch prompt (below) with its own report filename.
+Launch all applicable clean subagents before waiting. On Claude Code, dispatch the plugin's `Agent` types together in the background, using `pro-skills:` followed by the reviewer brief's filename without `.md` as `subagent_type`. The agent definitions set the defaults. Pass `effort: "xhigh"` for reliability when the stakes warrant it. On Codex, spawn subagents without inheriting the parent conversation (`fork_turns: "none"` where exposed). Pass the Codex model and reasoning effort. If a default model is retired or unavailable, use a current equivalent on the host and report the substitution while preserving the role's effort.
 
-| Lens | `subagent_type` | Model / effort (set by the agent file) | Report file |
-|---|---|---|---|
-| Design and maintainability | `pro-skills:plan-design-reviewer` | Opus 5.5, medium | `design.md` |
-| Correctness and reliability | `pro-skills:plan-reliability-reviewer` | Opus 5.5, high (pass `effort: "xhigh"` when stakes warrant it) | `reliability.md` |
-| Security (trust-boundary changes) | `pro-skills:plan-security-reviewer` | Sonnet 5.5, high | `security.md` |
-| UI/UX (GUI changes) | `pro-skills:plan-ux-reviewer` | Sonnet 5.5, high | `ux.md` |
+| Lens | Reviewer brief | Claude Code model | Codex model | Effort | Report file |
+|---|---|---|---|---|---|
+| Design and maintainability | [plan-design-reviewer.md](plan-design-reviewer.md) | Opus 5.5 | `gpt-6.2-sol` | `medium` | `design.md` |
+| Correctness and reliability | [plan-reliability-reviewer.md](plan-reliability-reviewer.md) | Opus 5.5 | `gpt-6.2-sol` | `high` or `xhigh` as determined above | `reliability.md` |
+| Security (trust-boundary changes) | [plan-security-reviewer.md](plan-security-reviewer.md) | Sonnet 5.5 | `gpt-6.1-terra` | `high` | `security.md` |
+| UI/UX (GUI changes) | [plan-ux-reviewer.md](plan-ux-reviewer.md) | Sonnet 5.5 | `gpt-6.1-terra` | `high` | `ux.md` |
 
 Dispatch prompt:
 
@@ -47,6 +47,7 @@ Dispatch prompt:
 Review this spec and plan through your lens.
 
 Ground rules (read first, follow exactly): [GROUND_RULES_PATH]
+Reviewer brief (read after the ground rules): [REVIEWER_BRIEF_PATH]
 Spec(s): [SPEC_PATHS]
 Plan: [PLAN_PATH]
 Project root: [PROJECT_ROOT]

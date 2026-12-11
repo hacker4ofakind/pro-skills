@@ -9,12 +9,13 @@ description: Apply shared standards when planning or implementing software, runn
 
 - Only spawn subagents for an approved `pro-skills:stress-testing-plans` review or when the user explicitly permits subagents. Full sessions give the user a prompt box and control over model, effort, and permissions. Use the current session for ordinary work, including searches and self-review. If a workflow calls for a full session, keep it a full session even if launching it is blocked.
 - Work in the current checkout by default, including when it is already a linked worktree. Naming a branch alone gives no instruction to create a worktree. Use a separate checkout when the user, project instructions, or an agreed workflow calls for isolation.
+- On Codex, use [Codex worker chats](references/codex-worker-chats.md) when a workflow calls for separate full sessions.
 
 ### Worktree cleanup
 
 - If you work in a linked worktree, you must clean it up once its changes are merged into the branch the task started from. Verify the merge and check for local changes, untracked files, or commits the merge did not include. If another task still uses the worktree or it contains work to preserve, leave it in place and report what blocks cleanup.
 - Run `git worktree remove <path>` without force from another checkout of the same repository. After removal, delete the local task branch if it was created for this work and is no longer needed. Prefer `git branch -d <branch>`. If a squash or rebase merge makes Git reject `-d`, use `-D` only after confirming the merge included everything on that branch.
-- A session can keep its worktree directory open even after it finishes, especially on Windows. If cleanup requires the user to archive your session, ask them to archive it and paste a short cleanup prompt into a new session outside that worktree. Fill in the actual values in this prompt. “In `<repository checkout>`, load `pro-skills:working-standards` and finish cleaning up worktree `<absolute path>` and its local task branch `<branch>`. Verify that `<merged PR or revision>` landed in `<starting branch>` and that no local work would be lost.”
+- A session can keep its worktree directory open even after it finishes, especially on Windows. From a separate Codex orchestrator chat, use `set_thread_archived` for a finished worker that is holding its merged worktree, then retry cleanup from outside that worktree. If cleanup requires the user to archive your own session, ask them to archive it and paste a short cleanup prompt into a new session outside that worktree. Fill in the actual values in this prompt. “In `<repository checkout>`, load `pro-skills:working-standards` and finish cleaning up worktree `<absolute path>` and its local task branch `<branch>`. Verify that `<merged PR or revision>` landed in `<starting branch>` and that no local work would be lost.”
 
 ## Dependencies
 
@@ -32,12 +33,12 @@ When the task calls for a CodeRabbit-Plus review, check project memory for wheth
 
 - **Automatic reviews on.** Opening a PR ready for review triggers a full review. Pushing fixes to the PR branch triggers a follow-up review.
 - **Automatic reviews off.** Apply the GitHub label `coderabbit-plus:full` to the PR for the first review. After pushing fixes, apply `coderabbit-plus:commit` to review the latest commit. Use `coderabbit-plus:full` if the fixes span multiple commits and need to be reviewed together. If the desired label is already on the PR, remove it and reapply it after the push.
-- **Wait for the review.** Clots receives a webhook notification when the review is posted. In the Claude Code desktop app, auto-fix provides that notification when enabled. If this session receives automatic notifications, tell the user you’ll resume when notified. Otherwise, check the PR yourself for the posted review.
+- **Wait for the review.** In Codex, use the [local review watcher](references/codex-review-watcher.md). Clots receives a webhook notification when the review is posted. In Claude Code desktop, auto-fix provides that notification when enabled. If a notification or the watcher is unavailable, keep checking the PR through the authenticated `gh` CLI with backoff until the relevant review posts, the review fails, or the branch head changes. If the head changes, check whether a review is scheduled for the new head.
 - **Read the completed review.** Open the PR and read the review for the relevant commit. If the status comment says the review is queued or running, keep waiting. A clean review explicitly says no issues were found.
 - Apply findings that hold up against the code and explain any you decline.
 - **Failing CI during review fixes.** If you learn that CI is failing while working through review findings, finish the review fixes first, then fix CI. Put both sets of fixes in a single commit and push once so the next review can evaluate them together.
 
-Use the applicable workflow and project guidance, including project memory and `CLAUDE.md`, for the number of rounds and when to stop.
+Use the applicable workflow and project guidance, including project memory and the harness's instructions file (`AGENTS.md` in Codex or `CLAUDE.md` in Claude Code), for the number of rounds and when to stop.
 
 ## Documentation sync
 

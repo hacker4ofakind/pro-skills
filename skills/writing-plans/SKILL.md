@@ -154,10 +154,10 @@ For other plans, offer the optional review after saving when it would help and t
 
 If accepted, use `pro-skills:stress-testing-plans` and return here when the review is complete. If the review is skipped, go straight to the handoff.
 
-The handoff is a single copyable Markdown code block for the user to paste into a fresh session set to high effort. Fill in the actual repo-relative paths. If multiple specs are required, list each path. End the planning session with just the block:
+The handoff is a single copyable Markdown code block for the user to paste into a fresh session set to high effort. Fill in the actual repo-relative paths. If multiple specs are required, list each path. On Codex, append “Use `<worker model ID>` for the worker chats, with each role's effort.” Use the default from the execution orchestration reference unless the user has specified another model. End the planning session with just the block:
 
 ```md
-/pro-skills:executing-plans You are the orchestrator for this spec: `<spec relative path>`. The execution plan is at `<plan relative path>`. Before starting, ask me any questions that need my input or tell me about any actions only I can take.
+Load `pro-skills:executing-plans` and orchestrate `<spec relative path>` using `<plan relative path>`. Start the separate worker sessions required by the workflow and send follow-up briefs to those workers as needed. Ask me about decisions or actions only I can resolve.
 ```
 
 ## Returning After Execution (multi-stage work)

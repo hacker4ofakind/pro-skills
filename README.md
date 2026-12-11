@@ -16,7 +16,7 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 | `eval-skill` | You want to see whether a skill changes agent behavior on a realistic task. Runs a matched comparison and scores the results against observable criteria. |
 | `de-ui-slop` | You want to avoid recognizable AI-generated UI patterns or generate three starting design systems. |
 
-The reviewers used by `stress-testing-plans` live in [`agents/`](agents). For plans with a graphical interface, the UI/UX reviewer reads [`de-ui-slop`](skills/de-ui-slop/SKILL.md) and its relevant references.
+`stress-testing-plans` ships [reviewer briefs](skills/stress-testing-plans/SKILL.md#step-2-dispatch-applicable-reviewers-at-once) for both harnesses. Claude Code dispatches the plugin agent types in [`agents/`](agents). Codex dispatches fresh subagents with the same briefs and needs no separate reviewer installation. The UI/UX reviewer also reads [`de-ui-slop`](skills/de-ui-slop/SKILL.md).
 
 Pro Skills workflows that use these standards reference `working-standards` directly. To apply them to other work without repeating the rules in prompts, add the following line to `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex. Use your user-level instructions to cover all projects or your project instructions to cover one.
 
@@ -49,6 +49,8 @@ codex plugin add pro-skills@pro-skills-dev
 ```
 
 If the Codex desktop app is open, restart it after installation.
+
+Invoke a skill with a mention such as `$pro-skills:executing-plans`. Execution and parallel fixes use [separate Codex chats](skills/working-standards/references/codex-worker-chats.md) so the orchestrator can launch workers, wait for their reports and send the next brief. Plan stress-testing uses clean subagents. The [local review watcher](skills/working-standards/references/codex-review-watcher.md) uses `gh` to watch for CodeRabbit Plus reviews and queues a wake-up to the waiting chat when its Codex daemon supports it.
 
 ## Where files go
 

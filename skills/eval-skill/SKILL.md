@@ -5,7 +5,7 @@ description: Use when asked to evaluate whether an agent skill improves behavior
 
 # Evaluate a Skill
 
-As the evaluator, load `pro-skills:working-standards` before setting up the comparison. Keep the test sessions' instructions matched as described below.
+As the evaluator, load `pro-skills:working-standards` before setting up the comparison. On Codex, use its **Codex worker chats** reference when launching the full test sessions. Keep the test sessions' instructions matched as described below.
 
 1. Pick a realistic user request and define a few observable success criteria before running it.
 2. Run the same request in fresh, isolated sessions with equivalent starting artifacts. Keep the model, effort, tools, and other instructions fixed. Change only the skill's presence or version. Give each session the ordinary task prompt and keep the comparison and criteria out of it. For a discovery check, let the candidate find the skill through its normal trigger.

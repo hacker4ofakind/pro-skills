@@ -5,7 +5,7 @@ Skills and reviewer agents for Claude Code and Codex. No other harnesses are sup
 ## Layout
 
 - `skills/<name>/SKILL.md`: one skill per directory.
-- `agents/`: reviewer agents dispatched by `stress-testing-plans`.
+- `agents/`: Claude Code reviewer agent definitions. The shared briefs used by both harnesses live in `skills/stress-testing-plans/`.
 - `.claude-plugin/`: Claude Code plugin and marketplace manifests.
 - `.codex-plugin/` and `.agents/plugins/`: Codex plugin manifest and marketplace entry.
 
