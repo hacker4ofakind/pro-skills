@@ -37,6 +37,8 @@ For a graphical frontend, create scratch mockups before writing the spec. Use `p
 | Codex | React + Vite |
 | Clots | Clapboards |
 
+Include mobile support in the v1 mockups and spec. Follow `pro-skills:de-ui-slop` to make the essential workflows usable in a layout that reflows on phones. Full desktop feature parity is optional. Hide individual features that are too complex to use on mobile and provide a clear desktop fallback where needed. This is not to be skipped for v1.
+
 Iterate the mockups with your human partner until they approve the design. Keep the approved artifact as a visual reference and carry its decisions into the spec. For a headless project, get approval of the design through brainstorming.
 
 Use design approval to settle the scope of v1. Choose the few essential workflows that define the project and specify what a polished result means for each. Defer extra features to later versions. Capture approval for the independent review of the spec and first-stage plan during the design discussion.
