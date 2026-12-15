@@ -6,14 +6,14 @@ Read the spec and plan, confirm the checkout and phase, and review the plan for 
 
 ## Session settings and briefs
 
-The orchestrator alone launches and resumes sessions for the stage. In Codex, follow the **Codex worker chats** reference in `pro-skills:working-standards`. The Codex worker default is GPT-6.1 Terra (`gpt-6.1-terra`), specified in the execution handoff so desktop tools can set it. The Claude Code worker default is `claude-sonnet-5-5`, passed to `start_session`. Use these role-specific efforts on both harnesses. Honor an explicitly requested worker model. If the default is retired or unavailable, use a current equivalent when permitted by the host and report the substitution while preserving the role's effort.
+The orchestrator alone launches and resumes sessions for the stage. In Codex, follow the **Codex worker chats** reference in `pro-skills:working-standards`. Specify the Codex worker default, `gpt-6.2-sol`, in the execution handoff so desktop tools can set it. Pass the Claude Code worker default, `claude-sonnet-5-5`, to `start_session`. Honor an explicitly requested worker model. If the default is retired or unavailable, use a current equivalent when permitted by the host and report the substitution while preserving the role's effort on that harness.
 
-| Role | Effort |
-|---|---|
-| Executor | High |
-| Verifier | Medium for a small or medium change, high for a big change |
-| Verification fixer | High |
-| Review fixer or polish worker | Medium |
+| Role | Claude Code effort | Codex effort |
+|---|---|---|
+| Executor | `high` | `medium` |
+| Verifier | `medium` for a small or medium change, `high` for a big change | `low` for a small or medium change, `medium` for a big change |
+| Verification fixer | `high` | `medium` |
+| Review fixer or polish worker | `medium` | `low` |
 
 Use the shared checkout by default. For Claude Code launches in that checkout, pass `use_worktree: false` and omit `branch_name`. The executor sets up the stage branch and later sessions continue in the same checkout on that branch. When isolation is explicitly requested, use one isolated checkout for the stage and pass its location to every worker.
 
