@@ -26,6 +26,7 @@ description: Apply shared standards when planning or implementing software, runn
 
 - Delete obsolete or redundant memory files and remove their index entries. A note that merely repeats a skill, project instructions, or an obvious fact can go. If it contains a durable project-specific exception, keep only that exception and keep the index accurate.
 - When queued work ships, delete the queue entry and its index entry if it had its own file. If a file contains other pending items, remove only the completed item and update the index if needed. Keep implementation history in the project's normal records. Save a durable, non-obvious fact separately only if it will guide future work.
+- Never stack a second source on top of an original to override it. When an instruction, document or config is wrong or outdated, change the original itself. Do not record a correction or exception to it in a memory file or a separate note. If the original cannot be changed yet (an open PR, missing access), wait until it can, then edit it.
 
 ## CodeRabbit-Plus PR reviews
 
