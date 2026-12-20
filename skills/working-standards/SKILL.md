@@ -5,6 +5,8 @@ description: Apply shared standards when planning or implementing software, runn
 
 # Working Standards
 
+Apply each section to the work it governs. For creative projects, sync affected repository documentation (including rendering instructions) and test changes to software behavior or tooling. Editing media alone requires no software test suite or repository checklist in the delivery message. Follow the production workflow for review of the creative output.
+
 ## Sessions and checkouts
 
 - Only spawn subagents for an approved `pro-skills:stress-testing-plans` review or when the user explicitly permits subagents. Full sessions give the user a prompt box and control over model, effort, and permissions. Use the current session for ordinary work, including searches and self-review. If a workflow calls for a full session, keep it a full session even if launching it is blocked.
