@@ -15,7 +15,7 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 | `session-handoff` | You want a pasteable prompt for a fresh session or orchestrator. Sizes the handoff to the work left and explains how to resume, including how to check work still in flight. |
 | `eval-skill` | You want to see whether a skill changes agent behavior on a realistic task. Runs a matched comparison and scores the results against observable criteria. |
 | `de-ui-slop` | You want to avoid recognizable AI-generated UI patterns or generate three starting design systems. |
-| [`directing-and-editing-videos`](skills/directing-and-editing-videos/SKILL.md) | Direct a launch film, edit a Reel, storyboard a concept or revise a cut. Production requires FFmpeg with ffprobe. A fresh session reviews the export independently. |
+| [`directing-and-editing-videos`](skills/directing-and-editing-videos/SKILL.md) | Direct a launch film, edit a Reel, storyboard a concept or revise a cut. Production requires FFmpeg with ffprobe. Substantial motion graphics get a combined storyboard, animatic and music approval. An optional pre-production critique covers all drafts together. A fresh final critic assesses the film before seeing the board. |
 
 `stress-testing-plans` ships [reviewer briefs](skills/stress-testing-plans/SKILL.md#step-2-dispatch-applicable-reviewers-at-once) for both harnesses. Claude Code dispatches the plugin agent types in [`agents/`](agents). Codex dispatches fresh subagents with the same briefs and needs no separate reviewer installation. The UI/UX reviewer also reads [`de-ui-slop`](skills/de-ui-slop/SKILL.md).
 

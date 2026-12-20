@@ -10,7 +10,13 @@ Inspect the running product and source where available. Use Playwright when help
 2. Where coupling or creative control warrants it, rebuild the visible layers as an animated mockup. Match real geometry, line wraps, font weights, spacing, radii, shadows and interaction order. Keep text, pointer and moving controls independently editable. For promotional shots simplify peripheral chrome and enlarge the focal action.
 3. Capture the running app when actual interaction is the strongest proof or rebuilding it adds little. Prepare repeatable state and explicit capture dimensions. System video capture, browser recording and device-scale screenshots can yield different pixel sizes. For controlled frame sequences advance the scene clock per frame where supported.
 
-Mix methods by matching the outgoing and incoming composition at a stable state. Hand off reference states and approved deviations to independent review.
+Mix methods by matching the outgoing and incoming composition at a stable state. Supply reference states and approved deviations only after the critic records the first impression.
+
+## Direct the interaction
+
+Anchor a menu at its trigger. Keep the selected row recognizable as adjacent rows make space. Let a press register before showing its consequence. Match the pointer to the control and move attention to the result as soon as the action lands. Preserve the native response of frequently used controls. For an editorial explanation, stretch the surrounding choreography to expose a relationship without misrepresenting actual response times.
+
+A camera push, cursor move and animated heading cannot all demand attention simultaneously. Lead with one and let the others support it. Across a cut, preserve the selected object's screen position or match its trajectory. Use real interface states as anchors when moving into and out of a stylized explanation.
 
 ## Budget detail for the closest view
 

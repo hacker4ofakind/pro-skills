@@ -7,7 +7,9 @@ description: Use when directing, creating or editing videos, from creative explo
 
 Load `pro-skills:working-standards`. Do the stages the user requested. Stop at a concept, board or animatic if that's the deliverable. For revisions, start from the last approved cut, preserve locked decisions and change only what the notes require. Resolve conflicting notes before changing protected material.
 
-Combine references according to the job:
+Before designing any visuals, including rough boards, read [visual direction](references/visual-direction.md) and its shared principles. For moving work read [motion direction](references/motion-direction.md). For audio read [sound design](references/sound-design.md) before planning timing. Apply these throughout production.
+
+Combine additional references according to the job:
 
 - [Launch videos](references/launch-videos.md) for product storytelling and reveals.
 - [Short form](references/short-form.md) for social editing. A vertical launch film can borrow framing guidance without adopting talking-head pacing.
@@ -21,13 +23,17 @@ For substantial original work without a settled direction, study relevant profes
 
 Challenge the obvious first idea. Explore genuinely different openings, visual metaphors, narrative structures or recurring motifs cheaply. Compare what each makes the viewer anticipate, understand and remember. Recommend the strongest direction and explain the trade-off. When speed is the user's priority, take the straightforward effective route.
 
-## Agree on a board
+For substantial work, try different openings in rough pictures or motion unless speed takes priority. Use research to make concrete choices about staging, timing, continuity and music. A description such as "premium and cinematic" gives no direction.
+
+## Develop and approve the sequence
 
 Collaborate by default. For substantial new productions, iterate on rough visual storyboards. Prefer a shared editable design canvas where you can read the user's edits, then interactive HTML, then another suitable visual format. Accompany the board with a Markdown shot list keyed by stable shot IDs, showing timing, action, camera, copy, dialogue, transitions and sound cues. Keep both in sync with user edits. Simple trims rarely need a board.
 
 Sketch composition, scale, eyelines, movement and key poses just clearly enough to compare alternatives. Reserve polished style frames for consequential visual questions rough sketches cannot answer. Label approximations and keep them achievable with the intended tools.
 
-Present direction and board together. **Ask whether the storyboard is approved and wait before production.** Re-present revisions for approval. Skip this gate only when the user explicitly delegates creative autonomy. A tight deadline alone doesn't waive it. Honor any requested stops. For complex pacing or expensive shots, make a timed animatic with temporary sound and simplified motion. Ask again if it reveals a material departure from approved decisions.
+For substantial motion graphics, including animated launches, **make a playable animatic alongside the board** unless waived or outside the requested deliverable. Use rough shapes, unstyled text and minimal scenery. Demonstrate the actual intended timing, easing, camera paths, transformations and transitions. Include the selected music, normally a finished library track. Where feasible build these movements in the production framework so the choreography survives into the final.
+
+Only when requested, run one independent pre-production critique of all drafts together before approval. Incorporate justified improvements. Present direction, board, shot list, animatic and music together as applicable. **Ask for one combined approval and wait before production.** Approval covers the soundtrack. Re-present revisions together. Skip approval only for explicit creative autonomy. Speed alone doesn't waive it. Honor requested stops and consult before materially departing from approved direction.
 
 ## Choose the production method
 
@@ -45,9 +51,8 @@ Use Blender where modeling, realistic light, materials or simulation drive the s
 
 - Decide where the eye lands before and after each cut. Stage foreground, subject and background using scale, light, focus and negative space. Give camera moves a destination. Preserve screen direction and contact points unless disorientation serves the story.
 - Vary shot size and rhythm with the emotional arc. Cut on action, attention shifts or changes of thought. Hold long enough to understand a result or read a line. Use stillness to make the next movement count.
-- Give movement weight through anticipation, acceleration, follow-through and settling. Avoid applying one spring, entrance or transition to everything. Replace generic floating cards, particles, neon gradients and perpetual camera drift with imagery specific to the subject. Consult `pro-skills:de-ui-slop` when unsure about hierarchy, typography or UI styling.
-- Shape music around phrases, builds, breaks and reveals. Let incoming sound anticipate a cut or outgoing ambience bridge it. Give effects appropriate distance, texture and weight. Reserve silence for emphasis. Avoid a click per interaction or a whoosh per cut.
-- Keep dialogue clear, automate music around speech, fade discontinuities and leave headroom. Keep stems editable. Use supplied, licensed, generated or procedurally synthesized audio as appropriate. Meet professional quality regardless of method. Never substitute crude tones for convenience. Flag synthesized passages for mandatory independent listening.
+- Choreograph continuing visual development for launch films and original motion graphics. Use stillness for a deliberate payoff, contrast or comprehension. For conventional footage, talking heads and literal demonstrations, move selectively where it helps the audience.
+- Keep audio layers independently editable. Preserve the approved relationship between movement, music and sound through the final edit.
 
 ## Source assets
 
@@ -65,16 +70,14 @@ Preserve originals. Maintain one editable master and version cuts without overwr
 
 Prefer 4K for original landscape work where practical, 1080 × 1920 for vertical social and source-appropriate resolution for edits. Default to 16:9 landscape, 60 fps for fluid UI and graphics, 24 or 30 for cinematic work, source cadence for edits. Avoid gratuitous upscaling or interpolated frames. Deliver high-quality H.264 MP4 with AAC in SDR Rec. 709 unless the destination calls for another format. Handle HDR conversion deliberately.
 
-Fix execution errors and maintain affected software checks. Leave all output assessment to the independent verifier.
+Fix execution errors and maintain affected software checks. Leave output assessment to the independent critic.
 
-## Independent review
+## Independent creative criticism
 
-Follow shared session permissions. If the harness needs worker authorization and it is missing, resolve it once up front or provide a handoff for a user-launched session. Worker access never implies approval for a second review.
+Use a fresh full session for **every final production's first critique**, even after optional pre-production criticism. Never fork history or carry earlier criticism into a new stage. Follow shared session permissions. Resolve missing worker authorization once or provide a user-launched handoff. Prefer authorized native video and audio perception across harnesses (e.g. capable Astra or Gemini sessions). Confirm actual capabilities. If unavailable, offer a ready-to-paste cross-harness brief or user-selected limited critique. Never substitute self-review.
 
-Launch one fresh full session automatically for a produced cut, directly or through the coordinating agent. Never fork production history. Prefer available, authorized native video and audio perception across harnesses (e.g. GPT-6.3 Astra or capable Gemini sessions). Confirm actual capabilities. If unavailable, offer a ready-to-paste cross-harness brief or a clearly limited fallback review. Never silently self-review.
+Give the session [critic instructions](references/critic.md), stage, audience, purpose, destination, explicit user constraints and a private report path. For pre-production provide all rough assets together. For final criticism initially supply only the finished cut with that brief. Once the critic has recorded its independent assessment, resume it with approved materials, reference states, available stems and synthesized passages for deeper critique and verification. Omit producer reasoning, implementation history and prior reports throughout. Both phases constitute one round.
 
-Give the verifier only [verification instructions](references/verification.md), exact export and necessary inputs, user requirements, approved decisions and references, intended audience and destination, synthesized audio locations and a private report path. Exclude reasoning, chat history, creative defenses, suspected weaknesses and previous self-assessments.
-
-Read the report, address supported findings in the original production session and explain disagreements. After fixes, summarize changes and recommend a targeted or full retest. Check visible remaining usage and warn if another review might exhaust it. State when usage is unknown. **Ask and wait for permission before every additional round.** Resume the same independent verifier with the revised cut and scope. If declined, identify unverified changes. Never claim unheard synthesis passed review. Arrange capable listening or replace it before treating it as finished.
+In the original session fix justified localized and systemic weaknesses within scope. Explain disagreements on their merits. Approval doesn't excuse a weak result. Consult before substantial departures, costly rework or changing user constraints. After corrections summarize changes and recommend targeted or comprehensive follow-up as warranted. Check visible usage, warn if another critique could exhaust it and disclose unknown usage. **Wait for user permission before any repeat round at that stage.** Resume that stage's critic. If declined, disclose unverified changes. Arrange independent listening for unheard procedural synthesis or replace it before treating it as finished.
 
 Deliver the requested cut, editable source, permitted assets, rendering instructions and applicable credits. Identify missing checks or restricted sources and how to relink them. Keep review paperwork out of the picture.

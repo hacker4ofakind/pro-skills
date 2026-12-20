@@ -22,6 +22,14 @@ Use [UI reproduction](ui-reproduction.md) to choose between real capture, compon
 
 Write copy around the benefit the picture cannot convey alone. Leave critical product text unobstructed. Separate typography from footage so it can be retimed. Use a short line to set up a question, then let the product answer it visually.
 
+## Turn product behavior into motion
+
+Try rough openings that pose different questions. Compare starting on the consequence with showing the action that caused it. Use a professional reference to choose a specific method of connecting the two. Build the payoff into the animatic early.
+
+For a financial forecast, a slideshow might show a table, three near-identical formula screens, a growth slider and two final figures. Keep the decisive number in sight instead. Follow it into the March cell, separate the calculation into its inputs, then carry the previous month’s value into the next calculation. Each handoff explains a dependency.
+
+When growth changes, reverse the journey. Follow the effect forward through successive months. Let two trajectories diverge from a common origin and resolve into the comparison. Make the chart clearly editorial if the product lacks that view. Hold the result long enough to understand the difference. Cursor travel alone cannot explain compounding.
+
 ## Example timing study
 
 For a tool that finds a spoken phrase in hours of footage, try this rough 24-second board. Adapt every beat to real capabilities and reading time.
