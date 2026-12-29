@@ -1,6 +1,6 @@
 ---
 name: executing-plans
-description: Execute a written implementation plan with separate executor, clean-context verifier, and fixer sessions. Use when handed a plan to orchestrate or assigned an execution, verification-fix, or PR-review role.
+description: Execute a written implementation plan with separate executor, clean-context verifier, and fixer sessions. Use when handed a plan to orchestrate or assigned execution, verification fixes, or review fixes from CodeRabbit-Plus or the user.
 ---
 
 # Executing Plans
@@ -12,7 +12,7 @@ Load `pro-skills:working-standards` before starting. Take the role named in the 
 | Orchestrator | Review the plan, launch and coordinate every worker session, consolidate the spec and plan, and oversee polish and merge. | [Orchestration](references/orchestration.md) and [Verification](references/verification.md) |
 | Executor | Build the whole stage and run its automated checks. | [Implementation](references/implementation.md) |
 | Verification fixer | Address findings after each manual verification round and run automated checks for the fixes. | [Verification](references/verification.md) |
-| Review fixer | Handle the PR and review findings, or a separately assigned polish pass. | [Review](references/review.md) |
+| Review fixer | Handle the PR and CodeRabbit-Plus findings, then apply the user's polish feedback when assigned. | [Review](references/review.md) |
 
 The orchestrator starts the executor, verifier, verification fixer, and review fixer, including any continuations. A worker completes only its assigned role. The clean-context verifier receives a brief with setup, steps, and expected results and loads `pro-skills:working-standards`. It never loads this skill or reads the spec, plan, or diff.
 
@@ -24,8 +24,7 @@ The executor and both fixers read the spec and plan, including earlier phases' n
 |---|---|
 | Executor | `Differences in execution` |
 | Verification fixer | `Differences after verification` |
-| Review fixer | `Differences after review rounds` |
-| Review fixer on polish | `Differences after polish` |
+| Review fixer | `Differences after review rounds` for CodeRabbit-Plus findings, `Differences after polish` for human feedback |
 
 Record the spec section or plan task, what changed and why, and any changed names or interfaces later work relies on. In older plans, use this workflow's role ownership for manual checks and notes even if the template assigns them to the executor.
 

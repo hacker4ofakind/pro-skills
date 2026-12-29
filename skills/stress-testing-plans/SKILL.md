@@ -28,7 +28,7 @@ writing-plans offers this at handoff as optional and recommended. Run it only af
 - **Ground rules path**: the absolute path of `reviewer-ground-rules.md` in this skill's directory.
 - **GUI changes?** Dispatch UI/UX if the plan changes a screen or graphical flow, including a backend change that alters what the person sees or can do.
 - **Trust-boundary changes?** Dispatch security if the plan changes identity, permissions, secrets, sensitive data access, user-supplied content or files, public or paid endpoints, external callbacks, or where untrusted data crosses into privileged systems.
-- **Reliability stakes**: `xhigh` for money, auth/permissions, data loss or corruption, concurrency, sync/offline, or irreversible operations. Otherwise `high`.
+- **Higher-stakes reliability review**: Escalate effort when the plan touches money, auth/permissions, data loss or corruption, concurrency, sync/offline, or irreversible operations.
 
 ## Step 2: Dispatch Applicable Reviewers at Once
 
@@ -36,10 +36,10 @@ Launch all applicable clean subagents before waiting. On Claude Code, dispatch t
 
 | Lens | Reviewer brief | Claude Code model and effort | Codex model and effort | Report file |
 |---|---|---|---|---|
-| Design and maintainability | [plan-design-reviewer.md](plan-design-reviewer.md) | Opus 5.5 `medium` | `gpt-6.3-astra` `medium` | `design.md` |
-| Correctness and reliability | [plan-reliability-reviewer.md](plan-reliability-reviewer.md) | Opus 5.5 `high`, or `xhigh` for the stakes above | `gpt-6.3-astra` `medium`, or `high` for the same stakes | `reliability.md` |
-| Security (trust-boundary changes) | [plan-security-reviewer.md](plan-security-reviewer.md) | Sonnet 5.5 `high` | `gpt-6.2-sol` `medium` | `security.md` |
-| UI/UX (GUI changes) | [plan-ux-reviewer.md](plan-ux-reviewer.md) | Sonnet 5.5 `high` | `gpt-6.2-sol` `medium` | `ux.md` |
+| Design and maintainability | [plan-design-reviewer.md](plan-design-reviewer.md) | Opus 5.6 `low` | `gpt-6.3-astra` `medium` | `design.md` |
+| Correctness and reliability | [plan-reliability-reviewer.md](plan-reliability-reviewer.md) | Opus 5.6 `medium`, or `xhigh` for the stakes above | `gpt-6.3-astra` `medium`, or `high` for the same stakes | `reliability.md` |
+| Security (trust-boundary changes) | [plan-security-reviewer.md](plan-security-reviewer.md) | Opus 5.6 `low` | `gpt-6.2-sol` `medium` | `security.md` |
+| UI/UX (GUI changes) | [plan-ux-reviewer.md](plan-ux-reviewer.md) | Sonnet 5.6 `medium` | `gpt-6.2-sol` `medium` | `ux.md` |
 
 Dispatch prompt:
 
