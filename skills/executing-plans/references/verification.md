@@ -2,6 +2,18 @@
 
 The orchestrator owns launching and resuming both sessions using the [orchestration workflow](orchestration.md). The verification fixer owns the fixes and writes the retest selection. The verifier performs the manual checks with only the context required to run them.
 
+## Verify against the real backend
+
+The orchestrator identifies the real backend and any simulated alternatives before round one. Make the real implementation the primary target for backend-dependent workflows, even if the checklist defaults to an E2E fake. Add a check for each changed backend behavior the checklist misses. Use isolated local or staging resources and test accounts. Never target production.
+
+- **Supabase.** Configure a separate staging project for local verification and apply the app's migrations through the staging pipeline. Set this up if missing, within existing permissions.
+- **Self-hosted database.** Run the actual database engine locally with the current schema and representative, sanitized real data.
+- **Daemon.** Run the actual daemon from the revision under test. Exercise real state, SDK calls and external connectors involved in the workflow using sandbox or test accounts. Scripted replies and stub connectors provide supplemental coverage only.
+
+In both the initial brief and the fixer's retest brief, specify how to start or select the target, disable simulation, confirm the non-production destination before acting, and prove the app reached the intended backend. Require the verifier to record the target and evidence for each affected check, such as a matching daemon request log, persisted record or sandbox service event. A running process alone cannot establish which backend served the request.
+
+The orchestrator checks this evidence each round. Rerun any fake-only or unsubstantiated pass against the real target. If setup, access or routing cannot be confirmed, record `couldn't set up` and the missing prerequisite. Keep the check open until verified.
+
 ## Brief the verifier
 
 Start a fresh session. Tell it to load `pro-skills:working-standards` and give it only the checkout or running target, setup commands and prerequisites, exact steps and expected results by check ID, the exploration instruction below, and the output path. Include a way to confirm the revision or running build under test. Keep the spec, plan, diff, and implementation reasoning out of the brief. For UI checks use the built-in browser in Claude Code desktop or `@Browser` in Codex desktop. On Codex CLI, use an available browser test tool that can perform the assigned checks and report any check it cannot perform.
