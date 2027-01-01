@@ -11,8 +11,8 @@ Always read and apply [shared visual principles](references/visual-principles.md
 
 ## Actions and states
 
-- Keep actions and destinations real. Avoid placeholder controls, hover effects on inert content, and hover effects that change more than two things. Avoid jumps that move a control while the user is reading or aiming at it.
-- Keep links recognizable at rest. Never add, reveal, or draw an underline on link hover, including on an anchor styled as a button. Change the link color or animate an existing icon. Keep any persistent inline text underline and visible keyboard focus.
+- Keep actions and destinations real. Avoid placeholder controls and false click cues on inert content. Coordinate hover changes around one legible response. Avoid jumps that move a control while the user is reading or aiming at it.
+- Keep links recognizable at rest. Avoid adding an underline on hover, including on button-like links. Prefer a color change or movement of an existing icon. Preserve persistent inline underlines and keyboard focus. A custom display link can transform its existing stroke if its label, target and affordance stay clear throughout.
 - Use skeletons for loading data and spinners for running actions. Distinguish first use, filtered-empty, and failure states. Give an actionable next step when one exists.
 - Give controls meaningful labels, preserve visible keyboard focus, and make selected, error, and status states recognizable without relying on color alone.
 - Check rendered colors in each shipped theme and relevant state against [WCAG 2.2 AA text contrast](https://www.w3.org/TR/WCAG22/#contrast-minimum) and [non-text contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast). Use at least 4.5:1 for normal text and 3:1 for large text and relevant controls and graphical information.
@@ -22,10 +22,15 @@ Always read and apply [shared visual principles](references/visual-principles.md
 ## References
 
 - Read [visual design](references/visual-design.md) when choosing or changing composition, typography, palette, or depth.
+- Read [user flows](references/user-flows.md) when designing or reviewing a journey, form, navigation change or action with feedback. During plan review trace likely behavior from the artifacts and identify checks that require a running UI.
 - Read [app screens](references/app-screens.md) for product UI, dashboards, or data-heavy screens.
 - Read [landing pages](references/landing-pages.md) for marketing pages.
 - Read [mobile](references/mobile.md) for phone and touch behavior.
 - Read [motion](references/motion.md) when adding, modifying, or reviewing animation.
+
+## Design judgment
+
+Ground visual decisions in the task, audience, content and existing identity. When a reference is provided, identify what the viewer notices or learns, what carries attention to the next state, and what breaks if the effect is removed. Compare a simpler treatment. Keep the one that best serves the brief. Familiarity, novelty and the number of animations are weak evidence on their own.
 
 ## New design systems
 
