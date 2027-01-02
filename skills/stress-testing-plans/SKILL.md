@@ -34,12 +34,12 @@ writing-plans offers this at handoff as optional and recommended. Run it only af
 
 ## Step 2: Dispatch Applicable Reviewers at Once
 
-Launch all applicable clean subagents before waiting. On Claude Code, dispatch the plugin's `Agent` types together in the background, using `pro-skills:` followed by the reviewer brief's filename without `.md` as `subagent_type`. The agent definitions set the defaults. Pass `effort: "xhigh"` for reliability when the stakes warrant it. On Codex, spawn subagents without inheriting the parent conversation (`fork_turns: "none"` where exposed). Pass the Codex model and reasoning effort. If a default model is retired or unavailable, use a current equivalent on the host and report the substitution while preserving the role's effort.
+Launch all applicable clean subagents before waiting. On Claude Code, dispatch the plugin's `Agent` types together in the background, using `pro-skills:` followed by the reviewer brief's filename without `.md` as `subagent_type`. The agent definitions set the defaults. Pass `effort: "high"` for reliability when the stakes warrant it. On Codex, spawn subagents without inheriting the parent conversation (`fork_turns: "none"` where exposed). Pass the Codex model and reasoning effort. If a default model is retired or unavailable, use a current equivalent on the host and report the substitution while preserving the role's effort.
 
 | Lens | Reviewer brief | Claude Code model and effort | Codex model and effort | Report file |
 |---|---|---|---|---|
 | Design and maintainability | [plan-design-reviewer.md](plan-design-reviewer.md) | Opus 5.6 `low` | `gpt-6.3-astra` `medium` | `design.md` |
-| Correctness and reliability | [plan-reliability-reviewer.md](plan-reliability-reviewer.md) | Opus 5.6 `medium`, or `xhigh` for the stakes above | `gpt-6.3-astra` `medium`, or `high` for the same stakes | `reliability.md` |
+| Correctness and reliability | [plan-reliability-reviewer.md](plan-reliability-reviewer.md) | Opus 5.6 `medium`, or `high` for the stakes above | `gpt-6.3-astra` `medium`, or `high` for the same stakes | `reliability.md` |
 | Security (trust-boundary changes) | [plan-security-reviewer.md](plan-security-reviewer.md) | Opus 5.6 `low` | `gpt-6.2-sol` `medium` | `security.md` |
 | UI/UX (GUI changes) | [plan-ux-reviewer.md](plan-ux-reviewer.md) | Sonnet 5.6 `medium` | `gpt-6.2-sol` `medium` | `ux.md` |
 

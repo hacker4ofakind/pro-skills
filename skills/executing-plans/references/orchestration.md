@@ -6,19 +6,19 @@ Read the spec and plan, confirm the checkout and phase, and review the plan for 
 
 ## Session settings and briefs
 
-The orchestrator alone launches and resumes sessions for the stage. In Codex, follow the **Codex worker chats** reference in `pro-skills:working-standards`. Specify the Codex worker default, `gpt-6.2-sol`, in the execution handoff so desktop tools can set it. In Claude Code, pass each worker's model and effort from the table to `start_session` explicitly. Honor explicitly requested settings. If the default model is retired or unavailable, use a current equivalent when permitted by the host and report the substitution while preserving the role's effort on that harness.
+The orchestrator alone launches and resumes sessions for the stage. In Codex, follow the **Codex worker chats** reference in `pro-skills:working-standards`. Name the Codex worker models from the table in the execution handoff so desktop tools can set them. In Claude Code, pass each worker's model and effort from the table to `start_session` explicitly. Honor explicitly requested settings. If the default model is retired or unavailable, use a current equivalent when permitted by the host and report the substitution while preserving the role's effort on that harness.
 
-| Role | Claude Code model | Claude Code effort | Codex effort |
-|---|---|---|---|
-| Orchestrator | `claude-sonnet-5-6` | `medium` | `high` |
-| Executor | `claude-opus-5-6` | `low` | `medium` |
-| Verifier | `claude-sonnet-5-6` | `low`, or `medium` for fragile setup, ambiguous checks, or checks spanning multiple environments | `low` for a small or medium change, `medium` for a big change |
-| Verification fixer | `claude-opus-5-6` | `low` | `medium` |
-| Review fixer | `claude-sonnet-5-6` | `medium` for CodeRabbit-Plus findings, `low` for human polish | `low` |
+| Role | Claude Code model | Claude Code effort | Codex model | Codex effort |
+|---|---|---|---|---|
+| Orchestrator | `claude-sonnet-5-6` | `medium` | `gpt-6.2-sol` | `medium` |
+| Executor | `claude-opus-5-6` | `low` | `gpt-6.2-sol` | `medium` |
+| Verifier | `claude-sonnet-5-6` | `low`, or `medium` for fragile setup, ambiguous checks, or checks spanning multiple environments | `gpt-6.3-astra` | `medium` |
+| Verification fixer | `claude-opus-5-6` | `low` | `gpt-6.2-sol` | `medium` |
+| Review fixer | `claude-sonnet-5-6` | `medium` for CodeRabbit-Plus findings, `low` for human polish | `gpt-6.2-sol` | `medium` |
 
 Use the orchestrator settings when starting the handoff session. In Claude Code, consider Opus 5.6 `low` for orchestration that requires a material design or release decision, and Sonnet 5.6 `medium` for an executor on a tightly specified, low-risk stage.
 
-**Premium mode.** When the handoff or plan says premium mode, run every Claude Code session on `claude-opus-5-6` at `low`, the orchestrator included, in place of the table and the suggestions above. Keep one level for all of them, because the desktop app asks the user to approve any worker above the orchestrator's model or effort. If a role needs more effort, ask the user to raise the orchestrator first. On Codex, run the orchestrator and every worker on `gpt-6.3-astra` at the table's efforts, and name that model in the handoff in place of the worker default. Everything else in the workflow stays the same.
+**Premium mode.** When the handoff or plan says premium mode, run every Claude Code session on `claude-opus-5-6` at `low`, the orchestrator included, in place of the table and the suggestions above. Keep one level for all of them, because the desktop app asks the user to approve any worker above the orchestrator's model or effort. If a role needs more effort, ask the user to raise the orchestrator first. On Codex, run the orchestrator and every worker on `gpt-6.3-astra` at `medium`, and name that model in the handoff. Everything else in the workflow stays the same.
 
 Use the shared checkout by default. For Claude Code launches in that checkout, pass `use_worktree: false` and omit `branch_name`. The executor sets up the stage branch and later sessions continue in the same checkout on that branch. When isolation is explicitly requested, use one isolated checkout for the stage and pass its location to every worker.
 
