@@ -1,6 +1,6 @@
 ---
 name: stress-testing-plans
-description: Use after writing-plans saves a plan, when your human partner accepts the optional multi-faceted review, or when they ask to stress-test, harden or review a spec and plan before execution
+description: Use after writing-plans saves a plan, when your human partner accepts the optional multi-faceted review, when premium mode calls for it, or when they ask to stress-test, harden or review a spec and plan before execution
 ---
 
 # Stress-Testing Plans
@@ -9,7 +9,7 @@ Load `pro-skills:working-standards` before dispatching reviewers.
 
 ## Overview
 
-A plan written by one agent sees the feature the way its author intends it to be used. Send the spec and plan to fresh reviewers with distinct assignments. Run design and maintainability plus correctness and reliability on every plan. Add security and UI/UX when the affected features call for them. Wait for all dispatched reports, then compile one verdict.
+A plan written by one agent sees the feature the way its author intends it to be used. Send the spec and plan to fresh reviewers with distinct assignments. Run design and maintainability plus correctness and reliability on every plan, except where premium mode lets you choose. Add security and UI/UX when the affected features call for them. Wait for all dispatched reports, then compile one verdict.
 
 Plans hold key decisions, not code. So every reviewer imagines the **default, most obvious implementation** a capable engineer would write from the plan, and asks where *that* goes wrong. Not the worst possible implementation where every mistake happens at once.
 
@@ -18,6 +18,8 @@ Plans hold key decisions, not code. So every reviewer imagines the **default, mo
 ## When to Offer It
 
 writing-plans offers this at handoff as optional and recommended. Run it only after your human partner approves the two to four independent reviewer runs.
+
+**Premium mode** is that approval, so start without asking. Pick only the reviewers likely to change this plan, including whether both core ones are worth it. Skip the review when the plan is small, low-risk and follows existing patterns. Plans that meet the trust-boundary or higher-stakes criteria below always get the matching reviewer. Say in one line who you picked or skipped and why.
 
 ## Step 1: Gather Inputs
 

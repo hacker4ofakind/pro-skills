@@ -62,6 +62,7 @@ Do not commit after every task. Commit once, at the end, when everything is impl
 
 > **Execution workflow** — Use `pro-skills:executing-plans` for session roles, manual verification, and recording deviations. The executor implements the tasks with TDD and tracks them with the checkboxes.
 
+**Mode:** premium [only in premium mode, otherwise omit this line]
 **Goal:** [One sentence]
 **Specs:** [Spec path and stage heading, or paths to the separate stage and parent specs]
 **Architecture:** [2–4 sentences on the approach]
@@ -148,13 +149,15 @@ Fix inline and move on.
 
 For the first stage of a project started with `pro-skills:starting-projects`, follow its required review of the v1 spec and stage 1 plan before giving the handoff below.
 
+**Premium mode.** It applies when your human partner said "premium mode" at any point or the spec says `**Mode:** premium`, and it covers later stages until they say otherwise. Mark the plan, then run `pro-skills:stress-testing-plans` without offering it first. Choose the reviewers by its premium mode rule. Findings that need a decision still go to your human partner before the handoff.
+
 For other plans, offer the optional review after saving when it would help and the user has left the decision open:
 
 **"Plan saved to `.pro-skills/plans/<filename>.md`. Before executing, I recommend a review by fresh subagents. Two reviewers check design and maintainability plus correctness and reliability. Security and UI/UX join when the plan changes trust boundaries or graphical flows. Confirmed gotchas go into the plan, and choices about scope or design come back to you. Want me to run it?"**
 
 If accepted, use `pro-skills:stress-testing-plans` and return here when the review is complete. If the review is skipped, go straight to the handoff.
 
-The handoff is a single copyable Markdown code block for the user to paste into a fresh session. Start the block with a Markdown comment giving the user the orchestrator settings to select for their harness from [Execution orchestration](../executing-plans/references/orchestration.md#session-settings-and-briefs). Fill in the actual repo-relative paths. If multiple specs are required, list each path. On Codex, append “Use `<worker model ID>` for the worker chats, with each role's effort.” Use the default from the execution orchestration reference unless the user has specified another model. End the planning session with just the block:
+The handoff is a single copyable Markdown code block for the user to paste into a fresh session. Start the block with a Markdown comment giving the user the orchestrator settings to select for their harness from [Execution orchestration](../executing-plans/references/orchestration.md#session-settings-and-briefs). In premium mode use the premium orchestrator settings there, and write “orchestrate in premium mode” in the block. Fill in the actual repo-relative paths. If multiple specs are required, list each path. On Codex, append “Use `<worker model ID>` for the worker chats, with each role's effort.” Use the default from the execution orchestration reference unless the user has specified another model. End the planning session with just the block:
 
 ```md
 <!-- Start a fresh session with <orchestrator settings for the target harness>. -->

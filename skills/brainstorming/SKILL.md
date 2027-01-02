@@ -27,6 +27,10 @@ Skip brainstorming (and the rest of the spec → plan → execute pipeline) enti
 
 This does NOT apply to: new features, bugs whose cause is unclear or unconfirmed, bugs that touch multiple areas of the app, or reports that describe only symptoms without a suspected cause. When in doubt, treat it as needing brainstorming.
 
+## Premium Mode
+
+When your human partner says "premium mode", write `**Mode:** premium` under the spec's title so the choice survives into planning. It changes the plan review and the execution settings, as `pro-skills:writing-plans` describes. It doesn't change the brainstorming itself.
+
 ## Checklist
 
 Create a task for each of these items and complete them in order:

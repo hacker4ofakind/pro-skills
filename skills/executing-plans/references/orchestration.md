@@ -18,6 +18,8 @@ The orchestrator alone launches and resumes sessions for the stage. In Codex, fo
 
 Use the orchestrator settings when starting the handoff session. In Claude Code, consider Opus 5.6 `low` for orchestration that requires a material design or release decision, and Sonnet 5.6 `medium` for an executor on a tightly specified, low-risk stage.
 
+**Premium mode.** When the handoff or plan says premium mode, run every Claude Code session on `claude-opus-5-6` at `low`, the orchestrator included, in place of the table and the suggestions above. Keep one level for all of them, because the desktop app asks the user to approve any worker above the orchestrator's model or effort. If a role needs more effort, ask the user to raise the orchestrator first. On Codex, keep the table's settings. Everything else in the workflow stays the same.
+
 Use the shared checkout by default. For Claude Code launches in that checkout, pass `use_worktree: false` and omit `branch_name`. The executor sets up the stage branch and later sessions continue in the same checkout on that branch. When isolation is explicitly requested, use one isolated checkout for the stage and pass its location to every worker.
 
 For each worker except the verifier, open with “Before any work, load `pro-skills:executing-plans`. You are the **<role>**.” Name the role's objective, spec and plan paths, checkout, temporary heading, handoff artifacts, and stop condition. Keep the brief short. Use [Verification](verification.md) to brief the verifier.
