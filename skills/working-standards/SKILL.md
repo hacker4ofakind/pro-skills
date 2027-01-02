@@ -30,6 +30,14 @@ Apply each section to the work it governs. For creative projects, sync affected 
 - When queued work ships, delete the queue entry and its index entry if it had its own file. If a file contains other pending items, remove only the completed item and update the index if needed. Keep implementation history in the project's normal records. Save a durable, non-obvious fact separately only if it will guide future work.
 - Never stack a second source on top of an original to override it. When an instruction, document or config is wrong or outdated, change the original itself. Do not record a correction or exception to it in a memory file or a separate note. If the original cannot be changed yet (an open PR, missing access), wait until it can, then edit it.
 
+## Finding scope
+
+For manual verification and PR review, fix regressions and other problems the change introduces. Check suspected older bugs against the base revision. Keep a confirmed pre-existing bug in scope only if it blocks the agreed work, required verification or safe shipment to the current destination. Touching the same feature alone is insufficient.
+
+Queue other older bugs in project memory for a separate fix or PR, including reproduction steps, durable evidence and the PR link when available. Keep sensitive details private. If memory writes need approval, retain the entry in the handoff pending approval. This applies equally to local projects and open-source PRs without deployment stages.
+
+For staged releases, also record the next environment each deferred issue blocks. Proceed to the intermediate environment as authorized. Before each promotion, check project memory and verify all issues blocking the destination are fixed.
+
 ## CodeRabbit-Plus PR reviews
 
 When the task calls for a CodeRabbit-Plus review, check project memory for whether automatic reviews are enabled. Automatic reviews are off by default. CodeRabbit-Plus posts its review on the GitHub pull request.
@@ -38,8 +46,7 @@ When the task calls for a CodeRabbit-Plus review, check project memory for wheth
 - **Automatic reviews off.** Only two reviews are routine: one when the PR opens and one for the first push after it. Apply the GitHub label `coderabbit-plus:full` to the PR for the first review, and `coderabbit-plus:commit` for the follow-up. Use `coderabbit-plus:full` for the follow-up instead if the fixes span multiple commits and need to be reviewed together. Later rounds are optional and mostly not needed: apply `coderabbit-plus:commit` again only if you are unsure about the second round's result, or another commit added new code. If the desired label is already on the PR, remove it and reapply it after the push.
 - **Wait for the review.** In Codex, use the [local review watcher](references/codex-review-watcher.md). Clots receives a webhook notification when the review is posted. In Claude Code desktop, auto-fix provides that notification when enabled. If a notification or the watcher is unavailable, keep checking the PR through the authenticated `gh` CLI with backoff until the relevant review posts, the review fails, or the branch head changes. If the head changes, check whether a review is scheduled for the new head.
 - **Read the completed review.** Open the PR and read the review for the relevant commit. If the status comment says the review is queued or running, keep waiting. A clean review explicitly says no issues were found.
-- Verify findings against the code. Fix valid issues and explain any you decline.
-- **Staged releases.** When shipping a PR to an intermediate environment, fix only problems the PR caused, including any regressions in existing behavior. Confirm which issues were already present on the PR base. Record each unresolved issue in project memory with the PR link and the following environment it blocks. Ship to the intermediate environment. Before each promotion, check project memory and verify that all issues blocking the destination have been fixed. For example, on a local → beta → production path, ship to beta and fix deferred findings before production.
+- Verify findings against the code. Apply **Finding scope** above and explain any findings you decline.
 - **Failing CI during review fixes.** If you learn that CI is failing while working through review findings, finish the review fixes first, then fix CI. Put both sets of fixes in a single commit and push once so the next review can evaluate them together.
 
 Use the applicable workflow and project guidance, including project memory and the harness's instructions file (`AGENTS.md` in Codex or `CLAUDE.md` in Claude Code), for the number of rounds and when to stop.

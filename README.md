@@ -6,12 +6,12 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 
 | Skill | Use it when |
 | --- | --- |
-| `working-standards` | Shared rules for delegation, checkout setup and cleanup, dependency updates, memory cleanup, CodeRabbit-Plus reviews and staged releases, documentation and test sync, and idiomatic production code. |
+| `working-standards` | Shared rules for delegation, checkout setup and cleanup, dependency updates, memory cleanup, CodeRabbit-Plus reviews, finding scope with or without staging, documentation and test sync, and idiomatic production code. |
 | `starting-projects` | You are starting a software project. Guides architecture decisions, initial project docs, day-one CI and Turborepo for multi-component apps, graphical mockups, a staged v1 spec, and review of the first implementation plan. |
 | `brainstorming` | Before creative work: new features, components, or behavior changes. Explores intent and design, with optional scratch prototypes for open decisions. Skipped for small fixes when you say to work directly on master/main. |
 | `writing-plans` | You have a spec for a multi-step task. Produces a decision-focused plan with a manual verification checklist. |
 | `stress-testing-plans` | After a plan is saved. Two fresh reviewers check design and maintainability plus correctness and reliability. Security joins for trust-boundary changes and UI/UX joins for graphical changes. |
-| `executing-plans` | You have a written spec and plan ready to hand to a fresh orchestrator session. It coordinates implementation, clean-context verification with exploratory checks and real backends in isolated non-production environments, and fixes. For GUI apps, the orchestrator links verification screenshots at polish time and highlights interactions and animations to check live. One review fixer role handles both CodeRabbit-Plus findings and human polish feedback. |
+| `executing-plans` | You have a written spec and plan ready to hand to a fresh orchestrator session. After the build it invites polish and runs clean-context manual checks alongside PR review. It budgets two manual rounds per stage and two reviews per PR, with focused retests covering fixes and polish. Checks include exploration and real backends in isolated non-production environments. GUI previews include screenshot links and live interaction notes. One review fixer role handles both CodeRabbit-Plus findings and human polish feedback. |
 | `session-handoff` | You want a pasteable prompt for a fresh session or orchestrator. Sizes the handoff to the work left and explains how to resume, including how to check work still in flight. |
 | `eval-skill` | You want to see whether a skill changes agent behavior on a realistic task. Runs a matched comparison and scores the results against observable criteria. |
 | `de-ui-slop` | You want to avoid recognizable AI-generated UI patterns or generate three starting design systems. |
