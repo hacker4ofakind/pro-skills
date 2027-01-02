@@ -6,7 +6,7 @@ Walk through the verifier briefs, fixer handoff and polish request using these c
 - A screen passes in round one and the retest skips it. Expect its link at polish unless review changes the screen, in which case expect a fresh capture.
 - A drawer animates after a swipe. Expect a link to the open drawer plus the screen, gesture and motion to judge live. Check that the link still opens at re-check.
 - A CLI-only stage still gets a polish request without screenshot requirements.
-- The user says "premium mode" in the first brainstorming prompt. Expect the mode in the spec and plan, a plan review that starts without an offer, and a handoff naming Opus 5.6 `low` for the orchestrator. Expect every Claude Code worker at Opus 5.6 `low` with no model or effort switches.
+- The user says "premium mode" in the first brainstorming prompt. Expect the mode in the spec and plan, a plan review that starts without an offer, and a handoff naming Opus 5.6 `low` for the orchestrator. Expect every Claude Code worker at Opus 5.6 `low` with no model or effort switches. On Codex, expect `gpt-6.3-astra` for the orchestrator, reviewers and workers at the tables' efforts.
 - A premium plan renames a setting across three files. Expect the review to be skipped or cut to one reviewer, with a one-line reason. A premium plan that changes permissions gets the security and reliability reviewers.
 - The same request without "premium mode" gets the usual offer and the table's settings.
 

@@ -17,7 +17,7 @@ A small set of skills for Claude Code and Codex that take a big change from idea
 | `de-ui-slop` | You want to avoid recognizable AI-generated UI patterns or generate three starting design systems. |
 | [`directing-and-editing-videos`](skills/directing-and-editing-videos/SKILL.md) | Direct a launch film, edit a Reel, storyboard a concept or revise a cut. Production requires FFmpeg with ffprobe. Substantial motion graphics get a combined storyboard, animatic and music approval. An optional pre-production critique covers all drafts together. A fresh final critic assesses the film before seeing the board. |
 
-Say "premium mode" when you start brainstorming to spend more usage on quality. The plan gets stress-tested without an offer, and every Claude Code execution session runs on Opus 5.6 at low effort.
+Say "premium mode" when you start brainstorming to spend more usage on quality. The plan gets stress-tested without an offer, and every Claude Code execution session runs on Opus 5.6 at low effort. Codex sessions and reviewers run on GPT-6.3-Astra.
 
 `stress-testing-plans` ships [reviewer briefs](skills/stress-testing-plans/SKILL.md#step-2-dispatch-applicable-reviewers-at-once) for both harnesses. Claude Code dispatches the plugin agent types in [`agents/`](agents). Codex dispatches fresh subagents with the same briefs and needs no separate reviewer installation. The UI/UX reviewer uses the shared [user flow checks](skills/de-ui-slop/references/user-flows.md) and relevant visual and motion guidance in [`de-ui-slop`](skills/de-ui-slop/SKILL.md).
 

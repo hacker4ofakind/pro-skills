@@ -19,7 +19,7 @@ Plans hold key decisions, not code. So every reviewer imagines the **default, mo
 
 writing-plans offers this at handoff as optional and recommended. Run it only after your human partner approves the two to four independent reviewer runs.
 
-**Premium mode** is that approval, so start without asking. Pick only the reviewers likely to change this plan, including whether both core ones are worth it. Skip the review when the plan is small, low-risk and follows existing patterns. Plans that meet the trust-boundary or higher-stakes criteria below always get the matching reviewer. Say in one line who you picked or skipped and why.
+**Premium mode** is that approval, so start without asking. Pick only the reviewers likely to change this plan, including whether both core ones are worth it. Skip the review when the plan is small, low-risk and follows existing patterns. Plans that meet the trust-boundary or higher-stakes criteria below always get the matching reviewer. On Codex, run every reviewer you pick on `gpt-6.3-astra` at the effort below. Say in one line who you picked or skipped and why.
 
 ## Step 1: Gather Inputs
 
