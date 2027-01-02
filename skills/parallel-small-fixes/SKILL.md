@@ -18,7 +18,7 @@ You are the **orchestrator** for this session. Start separate full worker sessio
 3. **Review:** if the user said to use a CodeRabbit-Plus round for that fix, the sub-session runs **one** round itself using the CodeRabbit-Plus PR reviews section in `pro-skills:working-standards`. If they didn't, it runs none. This overrides any saved memory saying two rounds are needed.
 4. The sub-session only reports back to you once everything it needed to do is finished (fix, PR, review round if requested).
 5. **Merge:** if the user said you may merge that fix, merge the PR when the sub-session reports back. If they didn't, or said they need to verify it in their browser, **hold off** and leave the PR open for them to review.
-6. **Clean up.** For each fix whose PR has merged, the orchestrator follows **Worktree cleanup** in `pro-skills:working-standards`. Only clean up worktrees and task branches from sessions you started for these fixes.
+6. **Clean up.** For each fix whose PR has merged, first confirm that its session is finished and its worktree holds no uncommitted or unmerged work. Then archive the session without asking, because a live session keeps its worktree folder open. After that, follow **Worktree cleanup** in `pro-skills:working-standards` for whatever remains. Leave the sessions of held PRs open. Only clean up worktrees and task branches from sessions you started for these fixes.
 
 ## Notes
 
