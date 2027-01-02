@@ -16,3 +16,4 @@ Skills and reviewer agents for Claude Code and Codex. No other harnesses are sup
 - Specs and plans written by the skills go in `.pro-skills/specs/` and `.pro-skills/plans/` of the target project.
 - Keep the plugin zero-dependency.
 - When the version changes, update it in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `.codex-plugin/plugin.json` together.
+- After pushing changes, update the installed Claude and Codex plugin caches as needed and verify they reflect the pushed changes.
